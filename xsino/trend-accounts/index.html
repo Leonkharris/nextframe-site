@@ -423,6 +423,39 @@ html:not(.es) [data-lang=es],html.es [data-lang=en]{display:none!important}
 @media(max-width:980px){.kitg,.caps,.shared{grid-template-columns:repeat(2,minmax(0,1fr))}.phrow{grid-template-columns:repeat(2,minmax(0,1fr))}.phrow figure:nth-child(3){grid-column:1/-1}.phrow.tt2 .chg{grid-column:1/-1}.acct .acct-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kitg,.caps,.shared,.phrow,.acct .acct-grid .cards{grid-template-columns:minmax(0,1fr)}.ahead{grid-template-columns:64px minmax(0,1fr);gap:14px}.ahav{width:64px;height:64px}.acct h3{font-size:21px;margin-top:32px}.ty1{font-size:26px}}
 @media print{.tab[hidden]{display:block!important}.tabs{display:none}.dev{box-shadow:none}.phrow{break-inside:avoid}}
+
+.vleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vst{display:inline-block;font:700 12px "Chakra Petch",sans-serif;letter-spacing:.03em;color:#0e0b1c;background:var(--s);border-radius:6px;padding:2px 8px}
+.vrules{margin-top:14px;max-width:90ch;color:var(--mute);font-size:14px}
+.vgrid{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
+.vgrid th,.vgrid td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.vgrid thead th{font:700 13px "Chakra Petch",sans-serif;color:var(--mute);background:#0c0918;white-space:nowrap}
+.vgrid tbody th{white-space:nowrap;font-weight:600;background:var(--panel)}
+.vgrid td{min-width:88px}
+.vdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:middle}
+.vchip{display:block;margin:0 0 4px;padding:3px 6px;border-radius:6px;border-left:3px solid var(--c);background:var(--panel2);color:var(--ink);text-decoration:none;font-size:12px;line-height:1.25}
+.vchip:hover,.vchip:focus-visible{background:#2a2350}
+.vgrp{margin-top:38px}
+.vgrp h3{font-size:24px;margin:0 0 6px}
+.vcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:70px}
+.vth{position:relative;aspect-ratio:16/10;background:#000}
+.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vth .vst{position:absolute;left:10px;top:10px}
+.vbd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vbd h4{margin:0;font:700 18px/1.15 "Chakra Petch",sans-serif}
+.vmeta{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vwhat{font-size:14px}
+.vfit b,.vw b{display:block;font:600 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.vfit ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.vfit li{margin:2px 0}
+.vw{border-left:3px solid var(--yel);padding-left:10px}
+.vw p{font-size:13.5px}
+.vwk{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font:700 14px "Chakra Petch",sans-serif;color:var(--c)}
+.vwaits li,.vlater li{margin:6px 0;font-size:15px}
+.vwaits a{color:var(--ink)}
+@media(max-width:980px){.vcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.vcards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -433,7 +466,7 @@ html:not(.es) [data-lang=es],html.es [data-lang=en]{display:none!important}
   <p class="lede"><span data-lang="en">How each account <b>looks on Instagram and TikTok</b>, its <b>brand kit</b>, and how every follower ends up in <b>one tracked channel</b>. Tested on Xsino for eight weeks, then copied to Heaven Online and Lucifer Gaming.</span><span data-lang="es">Cómo se ve cada cuenta <b>en Instagram y TikTok</b>, su <b>kit de marca</b> y cómo cada seguidor termina en <b>un solo canal medido</b>. Se prueba en Xsino durante ocho semanas y luego se copia a Heaven Online y Lucifer Gaming.</span></p>
 </div>
 </header>
-<nav class="toc tabs" aria-label="Sections"><div class="tl"><a href="#overview"><span data-lang="en">Overview</span><span data-lang="es">Resumen</span></a><a href="#girls">Las del 666</a><a href="#games">La Sala X</a><a href="#memes">Pura Suerte</a><a href="#sports">¿A Quién Le Vas?</a><a href="#plan"><span data-lang="en">Plan and rollout</span><span data-lang="es">Plan y lanzamiento</span></a></div><div class="lsw" role="group" aria-label="Language / Idioma"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="es" aria-pressed="false">ES</button></div></nav>
+<nav class="toc tabs" aria-label="Sections"><div class="tl"><a href="#overview"><span data-lang="en">Overview</span><span data-lang="es">Resumen</span></a><a href="#girls">Las del 666</a><a href="#games">La Sala X</a><a href="#memes">Pura Suerte</a><a href="#sports">¿A Quién Le Vas?</a><a href="#videos"><span data-lang="en">Videos</span><span data-lang="es">Videos</span></a><a href="#plan"><span data-lang="en">Plan and rollout</span><span data-lang="es">Plan y lanzamiento</span></a></div><div class="lsw" role="group" aria-label="Language / Idioma"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="es" aria-pressed="false">ES</button></div></nav>
 <main data-lang="en" lang="en"><section class="tab" data-tab="overview">
 <div class="band top0"><div class="wrap">
   <div class="net"><div class="phones"><a class="phone ovc" href="#girls" style="--c:var(--pink)"><div class="ph-top"><span class="av"><svg class="avs" viewBox="0 0 100 100" role="img" aria-label="Las del 666 profile mark"><circle cx="50" cy="50" r="50" fill="url(#ag1)"/><rect x="22" y="31" width="56" height="38" rx="7" fill="none" stroke="#ff4fa0" stroke-width="2.2" filter="url(#glow1)" opacity=".9"/><text x="50" y="61" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="29" fill="#ffd1ea" stroke="#ff4fa0" stroke-width="1.6" filter="url(#glow1)">666</text></svg></span><div><b>Las del 666</b><span>@lasdel666 · hot girls</span></div></div><p class="ph-bio">Cinco vecinas, un edificio 🏢</p><p class="ph-en">&quot;The 666 girls&quot;</p><div class="grid ovg"><div class="tile"><img class="" src="assets/feed/g_group.jpg" alt="The five Lucky 666 tenants under the building&#x27;s neon sign" loading="lazy" style="object-position:50% 45%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/g_yes_reveal.jpg" alt="Yesi at her door in the neon hallway" loading="lazy" style="object-position:50% 25%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/g_cit_beauty.jpg" alt="Citlali pool selfie" loading="lazy" style="object-position:50% 25%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div></div><span class="ph-link">See the account →</span></a><a class="phone ovc" href="#games" style="--c:var(--cyan)"><div class="ph-top"><span class="av"><svg class="avs" viewBox="0 0 100 100" role="img" aria-label="La Sala X profile mark"><circle cx="50" cy="50" r="50" fill="#05060f"/><circle cx="50" cy="50" r="44" fill="none" stroke="#35d7f2" stroke-width="2.5" opacity=".7"/><image href="assets/logo_x.png" x="22" y="22" width="56" height="56" preserveAspectRatio="xMidYMid meet"/></svg></span><div><b>La Sala X</b><span>@lasalax · game content</span></div></div><p class="ph-bio">Personajes, juegos y tráilers del universo XSINO ✖️</p><p class="ph-en">&quot;The X Room&quot;</p><div class="grid ovg"><div class="tile"><img class="" src="assets/feed/x_kairo_env.jpg" alt="Kairo holding a sealed envelope in the casino" loading="lazy" style="object-position:50% 35%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/x_vega.jpg" alt="Vega in the casino" loading="lazy" style="object-position:50% 30%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><div class="px"><svg viewBox="0 0 100 52" aria-hidden="true"><g fill="#35d7f2" opacity=".75"><circle cx="10" cy="8" r="1.6"/><circle cx="20" cy="8" r="1.6"/><circle cx="30" cy="8" r="1.6"/><circle cx="40" cy="8" r="1.6"/><circle cx="50" cy="8" r="1.6"/><circle cx="60" cy="8" r="1.6"/><circle cx="70" cy="8" r="1.6"/><circle cx="80" cy="8" r="1.6"/><circle cx="90" cy="8" r="1.6"/><circle cx="15" cy="17" r="1.6"/><circle cx="25" cy="17" r="1.6"/><circle cx="35" cy="17" r="1.6"/><circle cx="45" cy="17" r="1.6"/><circle cx="55" cy="17" r="1.6"/><circle cx="65" cy="17" r="1.6"/><circle cx="75" cy="17" r="1.6"/><circle cx="85" cy="17" r="1.6"/><circle cx="10" cy="26" r="1.6"/><circle cx="20" cy="26" r="1.6"/><circle cx="30" cy="26" r="1.6"/><circle cx="40" cy="26" r="1.6"/><circle cx="50" cy="26" r="1.6"/><circle cx="60" cy="26" r="1.6"/><circle cx="70" cy="26" r="1.6"/><circle cx="80" cy="26" r="1.6"/><circle cx="90" cy="26" r="1.6"/><circle cx="15" cy="35" r="1.6"/><circle cx="25" cy="35" r="1.6"/><circle cx="35" cy="35" r="1.6"/><circle cx="45" cy="35" r="1.6"/><circle cx="55" cy="35" r="1.6"/><circle cx="65" cy="35" r="1.6"/><circle cx="75" cy="35" r="1.6"/><circle cx="85" cy="35" r="1.6"/><circle cx="10" cy="44" r="1.6"/><circle cx="20" cy="44" r="1.6"/><circle cx="30" cy="44" r="1.6"/><circle cx="40" cy="44" r="1.6"/><circle cx="50" cy="44" r="1.6"/><circle cx="60" cy="44" r="1.6"/><circle cx="70" cy="44" r="1.6"/><circle cx="80" cy="44" r="1.6"/><circle cx="90" cy="44" r="1.6"/></g><circle cx="47" cy="25" r="3.2" fill="#ff3fd0"/></svg><b>EL PLINKO DECIDE</b><span>¿chuchitos o tamales?</span></div><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div></div><span class="ph-link">See the account →</span></a><a class="phone ovc" href="#memes" style="--c:var(--yel)"><div class="ph-top"><span class="av"><svg class="avs" viewBox="0 0 100 100" role="img" aria-label="Pura Suerte profile mark"><circle cx="50" cy="50" r="50" fill="#ffd54a"/><path transform="rotate(45 50 50)" d="M50 48c-4-9-17-11-17-2 0 6 9 9 17 2Z" fill="#111"/><path transform="rotate(135 50 50)" d="M50 48c-4-9-17-11-17-2 0 6 9 9 17 2Z" fill="#111"/><path transform="rotate(225 50 50)" d="M50 48c-4-9-17-11-17-2 0 6 9 9 17 2Z" fill="#111"/><path transform="rotate(315 50 50)" d="M50 48c-4-9-17-11-17-2 0 6 9 9 17 2Z" fill="#111"/><path d="M52 53c3 8 6 13 12 17" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span><div><b>Pura Suerte</b><span>@purasuerte.gt · viral and memes</span></div></div><p class="ph-bio">Memes chapines de la suerte 🍀 buena y mala</p><p class="ph-en">&quot;Pure luck&quot;</p><div class="grid ovg"><div class="tile"><img class="" src="assets/feed/m_drake.jpg" alt="m_drake" loading="lazy" style="object-position:50% 50%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/m_dos_botones.jpg" alt="m_dos_botones" loading="lazy" style="object-position:50% 50%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/m_novio_distraido.jpg" alt="m_novio_distraido" loading="lazy" style="object-position:50% 50%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div></div><span class="ph-link">See the account →</span></a><a class="phone ovc" href="#sports" style="--c:var(--grn)"><div class="ph-top"><span class="av"><svg class="avs" viewBox="0 0 100 100" role="img" aria-label="A Quien Le Vas profile mark"><circle cx="50" cy="50" r="50" fill="#4be38a"/><g clip-path="url(#cl4)"><rect x="0" y="0" width="50" height="100" fill="#e8414f"/><rect x="50" y="0" width="50" height="100" fill="#2f6fe4"/><path d="M58 0 42 100" stroke="#0b0f0c" stroke-width="7"/></g><text x="50" y="60" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#0b0f0c" stroke-width="1.2">VS</text></svg></span><div><b>¿A Quién Le Vas?</b><span>@aquienlevas.gt · sports</span></div></div><p class="ph-bio">Tú escoges ⚽ Cada partido, una pregunta</p><p class="ph-en">&quot;Who are you backing?&quot;</p><div class="grid ovg"><div class="tile"><div class="pk ft"><span class="pk-l">FINAL LIGA MX · 10 Y 13 DIC</span><div class="pk-vs"><b class="r">CRUZ AZUL</b><i>VS</i><b class="b">CHIVAS</b></div><span class="pk-q">¿Quién se lleva la final?</span><span class="pk-c">Comenta tu pick</span><span class="mft"><img src="assets/logo_xsino_casino.png" alt="XSINO"><span>+21 · Juega con responsabilidad</span></span></div><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><img class="" src="assets/feed/s_wybo3.jpg" alt="Who You Betting On, red or blue pick card" loading="lazy" style="object-position:50% 45%"><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div><div class="tile"><div class="pk ft"><span class="pk-l">LIGA NACIONAL · APERTURA</span><span class="pk-q">¿Quién es campeón?</span><div class="pk4"><b>ANTIGUA</b><b>MUNICIPAL</b><b>XELAJÚ</b><b>MIXCO</b></div><span class="pk-c">Comenta tu pick</span><span class="mft"><img src="assets/logo_xsino_casino.png" alt="XSINO"><span>+21 · Juega con responsabilidad</span></span></div><span class="ti"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg></span></div></div><span class="ph-link">See the account →</span></a></div>
@@ -728,9 +761,252 @@ html:not(.es) [data-lang=es],html.es [data-lang=en]{display:none!important}
       <p class="note">Proposed starting mix; reset it after four weeks of data.</p>
     </div>
   </div>
-  <p class="nexta"><a href="#plan">Next: Plan and rollout →</a></p>
+  <p class="nexta"><a href="#videos">Next: Videos →</a></p>
 </div>
-</section><section class="tab" data-tab="plan"><section class="band" id="brand">
+</section><section class="tab band" data-tab="videos"><div class="wrap">
+  <h2>Every Xsino video, and where it posts</h2>
+  <p class="lede">All the Xsino videos made so far, each placed in one account and one posting week from 22 December to the week-8 judgement on 16 February. Each card says what has to change before it can post, and what is waiting on you.</p>
+  <div class="vleg"><span class="vst" style="--s:var(--grn)">Ready · 2</span><span class="vst" style="--s:var(--yel)">Needs a fix · 9</span><span class="vst" style="--s:var(--cyan)">In progress · 5</span><span class="vst" style="--s:var(--vio)">Script or board only · 4</span><span class="vst" style="--s:var(--mute)">On hold · 3</span></div>
+  <p class="note vrules">Every promo: 21+ end card (&quot;+21 · Juega con responsabilidad · Aplican términos y condiciones&quot;), logo only at the end, never a promise of winning, 9:16 for social. TikTok cuts carry no logo, link or casino scene. Photoreal AI people get Instagram&#x27;s AI label. A Guatemalan reader checks all Spanish.</p>
+  <h3>Week by week</h3>
+  <p class="sub">Week starting. Nothing posts before the accounts exist and you say yes. Videos not made yet have no week; the open slots in later weeks are for new trend posts from the daily radar.</p>
+  <div class="scroll"><table class="vgrid"><thead><tr><th>Account</th><th>22 Dec</th><th>29 Dec</th><th>5 Jan</th><th>12 Jan</th><th>19 Jan</th><th>26 Jan</th><th>2 Feb</th><th>9 Feb</th></tr></thead><tbody><tr style="--c:var(--pink)"><th scope="row"><span class="vdot"></span>Las del 666</th><td><a class="vchip" href="#v-lucky666_reveal_posts-en">Reveal posts (5)</a></td><td></td><td><a class="vchip" href="#v-brazino_spot-en">Brazino-style spot</a></td><td><a class="vchip" href="#v-lucky666_pilot-en">Pilot scenes</a></td><td><a class="vchip" href="#v-una_mas-en">Una más, en vivo</a></td><td></td><td></td><td></td></tr><tr style="--c:var(--cyan)"><th scope="row"><span class="vdot"></span>La Sala X</th><td><a class="vchip" href="#v-chipstorm-en">Chip Storm</a><a class="vchip" href="#v-gta_x01-en">X01 Cargando</a></td><td><a class="vchip" href="#v-casino_shorts-en">Casino Shorts, 2 a week</a></td><td><a class="vchip" href="#v-gta_x03-en">X03 Los de siempre</a></td><td><a class="vchip" href="#v-gta_x04-en">X04 La llave</a></td><td><a class="vchip" href="#v-vip_promo-en">VIP 01–07, one a week</a></td><td><a class="vchip" href="#v-rio_fortuna_rf02-en">RF02 Próxima parada</a></td><td></td><td></td></tr><tr style="--c:var(--yel)"><th scope="row"><span class="vdot"></span>Pura Suerte</th><td><a class="vchip" href="#v-memes-en">Memes 01–09, 3 a week</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr style="--c:var(--grn)"><th scope="row"><span class="vdot"></span>¿A Quién Le Vas?</th><td><a class="vchip" href="#v-wybo_ep01-en">WYBO EP01</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="vgrp" style="--c:var(--pink)"><h3><span class="vdot"></span>Las del 666</h3><p class="sub">Lucky 666 material: the five tenants as lifestyle, never at a table.</p><div class="vcards"><article class="vcard" id="v-lucky666_reveal_posts-en">
+  <div class="vth"><img src="assets/videos/lucky666_reveal_posts.jpg" alt="Lucky 666 reveal posts" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--grn)">Ready</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 reveal posts</h4>
+    <p class="vmeta">5 photo posts · 4:5 · stills</p>
+    <p class="vwhat">One post per tenant to open the account: who she is and which door is hers. Stills, already on the Lucky 666 page.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Instagram AI label (photoreal people)</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    
+    <p class="vwk">Posts week of 22 Dec</p>
+  </div>
+</article><article class="vcard" id="v-brazino_spot-en">
+  <div class="vth"><img src="assets/videos/brazino_spot.jpg" alt="Lucky 666 30 s spot (Brazino structure)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 30 s spot (Brazino structure)</h4>
+    <p class="vmeta">30 s · 16:9 · Spanish on screen, music-led</p>
+    <p class="vwhat">The five women on the &quot;Taka Riddim&quot; track, cut on the structure of the Brazino 777 spot.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Vertical 9:16 re-cut (it is 16:9 now)</li><li>X bug off; logo only on the end card</li><li>21+ end card at the very end</li><li>TikTok cut drops the RULETA neon beat</li><li>Instagram AI label (photoreal people)</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Your look at the v16 faces; yes or no to the vertical re-cut.</p></div>
+    <p class="vwk">Posts week of 5 Jan</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_pilot-en">
+  <div class="vth"><img src="assets/videos/lucky666_pilot.jpg" alt="Lucky 666 pilot, &quot;Candela dumped&quot;" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">In progress</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 pilot, &quot;Candela dumped&quot;</h4>
+    <p class="vmeta">3 min 31 s · 16:9 · Spanish, English subtitles</p>
+    <p class="vwhat">The sitcom pilot, all 73 clips on MAGI-2. On the account it posts as short vertical scenes, one funny moment each.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Finish cut v3 (four rows being restaged)</li><li>Cut 5–6 vertical scenes from v3, subtitles burned in</li><li>21+ end card at the very end</li><li>Instagram AI label (photoreal people)</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Your look at the restaged previz for rows 46, 21, 38b and 39, then about 40 credits.</p></div>
+    <p class="vwk">Posts week of 12 Jan</p>
+  </div>
+</article><article class="vcard" id="v-una_mas-en">
+  <div class="vth"><img src="assets/videos/una_mas.jpg" alt="Una más, en vivo (Yesi and Lupe)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">In progress</span></div>
+  <div class="vbd">
+    <h4>Una más, en vivo (Yesi and Lupe)</h4>
+    <p class="vmeta">Vertical short · 8 beats · Spanish</p>
+    <p class="vwhat">Yesi and Lupe on a rainy night with a news crew. Five stills passed, three clips exist, the rough cut scored 6.5.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Finish the clips and the S3 voice; the cut must reach 8/10</li><li>Must read as nightlife, not casino, to fit this account</li><li>21+ end card at the very end</li><li>Instagram AI label (photoreal people)</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Ribbon wrist: the stills show right, the profile says left. A native Spanish listener.</p></div>
+    <p class="vwk">Posts week of 19 Jan</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_movein-en">
+  <div class="vth"><img src="assets/videos/lucky666_movein.jpg" alt="Lucky 666 move-in clips" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--vio)">Script or board only</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 move-in clips</h4>
+    <p class="vmeta">5 scripts · about 45 s each · nothing filmed</p>
+    <p class="vwhat">One in-character story per tenant moving in. The scripts are written; there is no video yet.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Previz and your OK before any clip (3+ shot rule)</li><li>21+ end card at the very end</li><li>Instagram AI label (photoreal people)</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Read LEON_READ.md and the four proposed canon calls.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_scene_clips-en">
+  <div class="vth"><img src="assets/videos/lucky666_scene_clips.jpg" alt="Pilot scene clips, first version" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">On hold</span></div>
+  <div class="vbd">
+    <h4>Pilot scene clips, first version</h4>
+    <p class="vmeta">6 clips · 9:16 · Spanish, captions burned in</p>
+    <p class="vwhat">Six vertical scenes cut on 24 November from the older pilot. The MAGI-2 pilot replaces them.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Don&#x27;t post: recut the same moments from pilot v3</li></ul></div>
+    
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-dance_remake_a-en">
+  <div class="vth"><img src="assets/videos/dance_remake_a.jpg" alt="Dance remake A" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">On hold</span></div>
+  <div class="vbd">
+    <h4>Dance remake A</h4>
+    <p class="vmeta">5 s test · 480p · no sound</p>
+    <p class="vwhat">A test clip of the Xsino troupe dancing, made from a depth map.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Recast: every dancer a different woman from the roster</li><li>Full-quality render</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Go-ahead on the recast with 18 different roster women.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--cyan)"><h3><span class="vdot"></span>La Sala X</h3><p class="sub">The one openly XSINO account: anime cast, game spots, ads. Logo-throughout cuts stay on Instagram and Facebook.</p><div class="vcards"><article class="vcard" id="v-chipstorm-en">
+  <div class="vth"><img src="assets/videos/chipstorm.jpg" alt="Chip Storm (Kairo and Draco)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>Chip Storm (Kairo and Draco)</h4>
+    <p class="vmeta">34.8 s · 9:16 · Spanish on screen</p>
+    <p class="vwhat">Kairo and Draco in a storm of chips, cut to the beat. The strongest opener for La Sala X.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Edie&#x27;s score and an ear-check of the sound effects</li><li>Instagram and Facebook keep the X bug; the TikTok cut has none</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>S8: trim or accept. Yes or no to 25 credits for the KF06 and KF08 re-rolls.</p></div>
+    <p class="vwk">Posts week of 22 Dec</p>
+  </div>
+</article><article class="vcard" id="v-gta_x01-en">
+  <div class="vth"><img src="assets/videos/gta_x01.jpg" alt="X01 «CARGANDO…»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>X01 «CARGANDO…»</h4>
+    <p class="vmeta">15 s · 9:16 · Spanish</p>
+    <p class="vwhat">First of the open-world-game style spots, with Yesi, Draco and Merengue. Rides the GTA VI wave.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Edie&#x27;s QA, then drop _DRAFT from the file</li><li>TikTok cut: no X bug, logo, link or casino scene</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>You last saw v3; watch v5.</p></div>
+    <p class="vwk">Posts week of 22 Dec</p>
+  </div>
+</article><article class="vcard" id="v-casino_shorts-en">
+  <div class="vth"><img src="assets/videos/casino_shorts.jpg" alt="Casino Shorts 1–10" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>Casino Shorts 1–10</h4>
+    <p class="vmeta">10 shorts · 22–31 s · 9:16 · Spanish, English subtitles</p>
+    <p class="vwhat">Ten comedy shorts with the Lucky 666 women about playing responsibly. Fully branded.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Instagram and Facebook only: the logo shows from shot 2 and the scenes are in a casino</li><li>Pesos or quetzales for Guatemala</li><li>Ear-checks on six lines (404, 601, 602, 802, 803, 1008)</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Spanish reader, pesos or quetzales, the bingo in Short 5, Short 10&#x27;s 17 beans, and your OK. You said not to post them yet.</p></div>
+    <p class="vwk">Posts week of 29 Dec</p>
+  </div>
+</article><article class="vcard" id="v-gta_x03-en">
+  <div class="vth"><img src="assets/videos/gta_x03.jpg" alt="X03 «LOS DE SIEMPRE»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>X03 «LOS DE SIEMPRE»</h4>
+    <p class="vmeta">20 s · 9:16 · Spanish</p>
+    <p class="vwhat">Draco and Yesi introduce the crew to camera.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Edie&#x27;s QA, then drop _DRAFT from the file</li><li>TikTok cut: no X bug, logo, link or casino scene</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Yes to drop _DRAFT (you called v3 &quot;pretty good&quot;).</p></div>
+    <p class="vwk">Posts week of 5 Jan</p>
+  </div>
+</article><article class="vcard" id="v-gta_x04-en">
+  <div class="vth"><img src="assets/videos/gta_x04.jpg" alt="X04 «LA LLAVE»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>X04 «LA LLAVE»</h4>
+    <p class="vmeta">28 s · 9:16 · Spanish voices</p>
+    <p class="vwhat">A valet spot with four spoken lines.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Fix shot A5: it shows Yesi&#x27;s car (driving rule)</li><li>TikTok cut: no X bug, logo, link or casino scene</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Your OK on v3 and the call on shot A5.</p></div>
+    <p class="vwk">Posts week of 12 Jan</p>
+  </div>
+</article><article class="vcard" id="v-vip_promo-en">
+  <div class="vth"><img src="assets/videos/vip_promo.jpg" alt="VIP Promo 01–07 (Kairo, Vega, Nyx)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>VIP Promo 01–07 (Kairo, Vega, Nyx)</h4>
+    <p class="vmeta">7 spots · 38–46 s · 9:16 · Spanish</p>
+    <p class="vwhat">Seven VIP commercials with the anime cast. On the Xsino site page; never posted on social.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Confirm the 21+ card; add &quot;Aplican términos y condiciones&quot; to the VIP offer</li><li>Instagram and Facebook only: a VIP offer is gambling marketing</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Which VIP-04 is final: the notes list the shipped one as off-model and being remade.</p></div>
+    <p class="vwk">Posts week of 19 Jan</p>
+  </div>
+</article><article class="vcard" id="v-rio_fortuna_rf02-en">
+  <div class="vth"><img src="assets/videos/rio_fortuna_rf02.jpg" alt="Rio Fortuna RF02 «PRÓXIMA PARADA»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>Rio Fortuna RF02 «PRÓXIMA PARADA»</h4>
+    <p class="vmeta">24 s · 9:16 · Spanish</p>
+    <p class="vwhat">The Rio Fortuna crew in a fight on a train.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Pick v2 or v2b</li><li>TikTok cut: no X bug, logo, link or casino scene</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>v2 or v2b.</p></div>
+    <p class="vwk">Posts week of 26 Jan</p>
+  </div>
+</article><article class="vcard" id="v-rio_fortuna_rf05-en">
+  <div class="vth"><img src="assets/videos/rio_fortuna_rf05.jpg" alt="Rio Fortuna RF05 «CAMBIO DE TURNO»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">In progress</span></div>
+  <div class="vbd">
+    <h4>Rio Fortuna RF05 «CAMBIO DE TURNO»</h4>
+    <p class="vmeta">29.9 s animatic · 9:16 · Spanish</p>
+    <p class="vwhat">Story animatic: existing clips reordered, five slates stand in for new shots. Board approved 7 December.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Generate the five missing shots</li><li>21+ end card at the very end</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>A typed yes to about 50 credits (new 9:16 quote).</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-kaiju_previz-en">
+  <div class="vth"><img src="assets/videos/kaiju_previz.jpg" alt="Kaiju: Merengue grows into a giant" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">In progress</span></div>
+  <div class="vbd">
+    <h4>Kaiju: Merengue grows into a giant</h4>
+    <p class="vmeta">22 s · 9:16 · silent first pass</p>
+    <p class="vwhat">Yesi&#x27;s baby dragon grows into a giant. First MAGI-2 pass, silent, not final.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Pass or fix the giant&#x27;s scale</li><li>Sound design</li><li>21+ end card at the very end</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Pass the giant&#x27;s 8 m scale, or about 30 credits to scale the previz up.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-heist_x04-en">
+  <div class="vth"><img src="assets/videos/heist_x04.jpg" alt="Heist X04: Yesi&#x27;s holdup" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">In progress</span></div>
+  <div class="vbd">
+    <h4>Heist X04: Yesi&#x27;s holdup</h4>
+    <p class="vmeta">Previz only · 3 shots</p>
+    <p class="vwhat">Action previz of Yesi and the dragon holding up the dealer. It scores 5–6/10, under the 8 bar.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Previz must reach 8/10 before more generation</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>SH020: a static hold-up keyframe, or a spring onto the table. 150.8 credits spent so far.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-gta_x02_x05_x06-en">
+  <div class="vth"><img src="assets/videos/gta_x02_x05_x06.jpg" alt="X02, X05, X06 (open-world style)" loading="lazy" style="object-position:50% 0%"><span class="vst" style="--s:var(--vio)">Script or board only</span></div>
+  <div class="vbd">
+    <h4>X02, X05, X06 (open-world style)</h4>
+    <p class="vmeta">3 spots · storyboards only</p>
+    <p class="vwhat">«LOS LENTES», «PRÓXIMA PARADA» and «HORA DE IRSE»: storyboards and first frames, no clips.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Your OK on each board, then generation</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>OK each board.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-kairo_anime_test-en">
+  <div class="vth"><img src="assets/videos/kairo_anime_test.jpg" alt="Kairo anime test" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--vio)">Script or board only</span></div>
+  <div class="vbd">
+    <h4>Kairo anime test</h4>
+    <p class="vmeta">5 s test · previz only</p>
+    <p class="vwhat">A planned wall-run test for Kairo. Only the Blender previz exists.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Higgsfield connector on the Lucifer Gaming login</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Yes to the 12.5-credit test.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--yel)"><h3><span class="vdot"></span>Pura Suerte</h3><p class="sub">Recognisable templates with a luck joke. Text on top, picture in the middle, footer at the bottom.</p><div class="vcards"><article class="vcard" id="v-memes-en">
+  <div class="vth"><img src="assets/videos/memes.jpg" alt="Memes 01–09" loading="lazy" style="object-position:50% 20%"><span class="vst" style="--s:var(--grn)">Ready</span></div>
+  <div class="vbd">
+    <h4>Memes 01–09</h4>
+    <p class="vmeta">9 photo posts · 4:5 · Spanish</p>
+    <p class="vwhat">Nine luck memes on templates people know, with the Lucky 666 women.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Instagram and Facebook only, no Boost</li><li>Spanish read by a Guatemalan reader</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Go-ahead per post, and the bio link.</p></div>
+    <p class="vwk">Posts week of 22 Dec</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--grn)"><h3><span class="vdot"></span>¿A Quién Le Vas?</h3><p class="sub">Pick-a-side posts around real fixtures. The pinned comment carries the channel link.</p><div class="vcards"><article class="vcard" id="v-wybo_ep01-en">
+  <div class="vth"><img src="assets/videos/wybo_ep01.jpg" alt="Who You Betting On? EP01" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Needs a fix</span></div>
+  <div class="vbd">
+    <h4>Who You Betting On? EP01</h4>
+    <p class="vmeta">24.2 s · 9:16 · English on screen</p>
+    <p class="vwhat">Boxing football on found footage with pick-a-side graphics: the sports account&#x27;s flagship. Lands in the week of the Liga Nacional final.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Spanish on-screen text for Guatemala</li><li>21+ end card on Instagram and Facebook; no logo on TikTok or YouTube</li><li>Only one episode exists: make EP02 onward from the series bank to post weekly</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Pinned comment A or B, which Page, Spanish or not.</p></div>
+    <p class="vwk">Posts week of 22 Dec</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--gold)"><h3><span class="vdot"></span>XSINO</h3><p class="sub">Too branded for a trend account: logo all the way through, or built as a paid ad. These run on Xsino&#x27;s own page or as ads, not on the four accounts.</p><div class="vcards"><article class="vcard" id="v-newscast_chase-en">
+  <div class="vth"><img src="assets/videos/newscast_chase.jpg" alt="Newscast chase ad" loading="lazy" style="object-position:50% 0%"><span class="vst" style="--s:var(--vio)">Script or board only</span></div>
+  <div class="vbd">
+    <h4>Newscast chase ad</h4>
+    <p class="vmeta">About 50 s · stills and previz only</p>
+    <p class="vwhat">A fake local-news ad: Citlali outruns the police. 15 stills kept, no clips.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Built as an ad: runs on Xsino&#x27;s own page or as a paid ad</li><li>Blender previz and your OK before any clip</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Does the opening read as news? Citlali or Yesi? A 6–10 s Xsino app screen recording.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article><article class="vcard" id="v-aos_opening-en">
+  <div class="vth"><img src="assets/videos/aos_opening.jpg" alt="Age of Silence opening montage" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">On hold</span></div>
+  <div class="vbd">
+    <h4>Age of Silence opening montage</h4>
+    <p class="vmeta">80 s · 16:9 · Spanish and English versions</p>
+    <p class="vwhat">A review montage of the Nex Angeles world stills. Story-world material, not an ad.</p>
+    <div class="vfit"><b>Before it posts</b><ul><li>Marketing never uses X Corp, Civic classes or Ascension as offers</li><li>Vertical cut if it ever posts</li></ul></div>
+    <div class="vw"><b>Waiting on you</b><p>Review of the first-six contact sheet.</p></div>
+    <p class="vwk">Not scheduled</p>
+  </div>
+</article></div></div>
+  <h3>What's waiting on you</h3>
+  <ol class="vwaits"><li><a href="#v-brazino_spot-en">Lucky 666 30 s spot (Brazino structure)</a>: Your look at the v16 faces; yes or no to the vertical re-cut.</li><li><a href="#v-lucky666_pilot-en">Lucky 666 pilot, &quot;Candela dumped&quot;</a>: Your look at the restaged previz for rows 46, 21, 38b and 39, then about 40 credits.</li><li><a href="#v-una_mas-en">Una más, en vivo (Yesi and Lupe)</a>: Ribbon wrist: the stills show right, the profile says left. A native Spanish listener.</li><li><a href="#v-lucky666_movein-en">Lucky 666 move-in clips</a>: Read LEON_READ.md and the four proposed canon calls.</li><li><a href="#v-dance_remake_a-en">Dance remake A</a>: Go-ahead on the recast with 18 different roster women.</li><li><a href="#v-chipstorm-en">Chip Storm (Kairo and Draco)</a>: S8: trim or accept. Yes or no to 25 credits for the KF06 and KF08 re-rolls.</li><li><a href="#v-gta_x01-en">X01 «CARGANDO…»</a>: You last saw v3; watch v5.</li><li><a href="#v-casino_shorts-en">Casino Shorts 1–10</a>: Spanish reader, pesos or quetzales, the bingo in Short 5, Short 10&#x27;s 17 beans, and your OK. You said not to post them yet.</li><li><a href="#v-gta_x03-en">X03 «LOS DE SIEMPRE»</a>: Yes to drop _DRAFT (you called v3 &quot;pretty good&quot;).</li><li><a href="#v-gta_x04-en">X04 «LA LLAVE»</a>: Your OK on v3 and the call on shot A5.</li><li><a href="#v-vip_promo-en">VIP Promo 01–07 (Kairo, Vega, Nyx)</a>: Which VIP-04 is final: the notes list the shipped one as off-model and being remade.</li><li><a href="#v-rio_fortuna_rf02-en">Rio Fortuna RF02 «PRÓXIMA PARADA»</a>: v2 or v2b.</li><li><a href="#v-rio_fortuna_rf05-en">Rio Fortuna RF05 «CAMBIO DE TURNO»</a>: A typed yes to about 50 credits (new 9:16 quote).</li><li><a href="#v-kaiju_previz-en">Kaiju: Merengue grows into a giant</a>: Pass the giant&#x27;s 8 m scale, or about 30 credits to scale the previz up.</li><li><a href="#v-heist_x04-en">Heist X04: Yesi&#x27;s holdup</a>: SH020: a static hold-up keyframe, or a spring onto the table. 150.8 credits spent so far.</li><li><a href="#v-gta_x02_x05_x06-en">X02, X05, X06 (open-world style)</a>: OK each board.</li><li><a href="#v-kairo_anime_test-en">Kairo anime test</a>: Yes to the 12.5-credit test.</li><li><a href="#v-memes-en">Memes 01–09</a>: Go-ahead per post, and the bio link.</li><li><a href="#v-wybo_ep01-en">Who You Betting On? EP01</a>: Pinned comment A or B, which Page, Spanish or not.</li><li><a href="#v-newscast_chase-en">Newscast chase ad</a>: Does the opening read as news? Citlali or Yesi? A 6–10 s Xsino app screen recording.</li><li><a href="#v-aos_opening-en">Age of Silence opening montage</a>: Review of the first-six contact sheet.</li></ol>
+  <h3>Later: Lucifer Gaming videos</h3><p class="sub">Not placed yet. They join when the plan is copied to Lucifer Gaming in week 10.</p><ul class="vlater"><li><b>Fast Crash and Plinko commercials</b>: Instant-game spots, package v7d (20 November).</li><li><b>Lucifer cosplay remake</b>: 13 s reel remake, fix2 built 6 December, not posted.</li><li><b>Oakley edit in Lucifer branding</b>: Draft 5 sent 8 December.</li><li><b>&quot;Going Up&quot; (Greed)</b>: Film 1 of the seven-sins series, Blender draft, 2:14 (3 December).</li></ul>
+  <p class="note vrules">Left out: the Halloween spot v9A3 (shipped 28 October) uses the Catrina look, which canon now bans all year.</p>
+</div></section><section class="tab" data-tab="plan"><section class="band" id="brand">
 <div class="wrap">
   <h2>How every post leads back to Xsino</h2>
   <p class="job">Six touchpoints, from the first view to a counted sign-up. The logo appears once, at the end, where the platform allows it.</p>
@@ -1201,9 +1477,252 @@ html:not(.es) [data-lang=es],html.es [data-lang=en]{display:none!important}
       <p class="note">Mezcla inicial propuesta; reajustarla tras cuatro semanas de datos.</p>
     </div>
   </div>
-  <p class="nexta"><a href="#plan">Siguiente: Plan y lanzamiento →</a></p>
+  <p class="nexta"><a href="#videos">Siguiente: Videos →</a></p>
 </div>
-</section><section class="tab" data-tab="plan"><section class="band">
+</section><section class="tab band" data-tab="videos"><div class="wrap">
+  <h2>Cada video de Xsino y dónde se publica</h2>
+  <p class="lede">Todos los videos de Xsino hechos hasta ahora, cada uno en una cuenta y una semana de publicación, del 22 de diciembre al juicio de la semana 8 el 16 de febrero. Cada tarjeta dice qué hay que cambiar antes de publicarlo y qué está esperando tu decisión.</p>
+  <div class="vleg"><span class="vst" style="--s:var(--grn)">Listo · 2</span><span class="vst" style="--s:var(--yel)">Necesita un ajuste · 9</span><span class="vst" style="--s:var(--cyan)">En proceso · 5</span><span class="vst" style="--s:var(--vio)">Solo guion o storyboard · 4</span><span class="vst" style="--s:var(--mute)">En pausa · 3</span></div>
+  <p class="note vrules">Toda promo: tarjeta final +21 (&quot;+21 · Juega con responsabilidad · Aplican términos y condiciones&quot;), logo solo al final, nunca prometer ganar, 9:16 para redes. Los cortes de TikTok no llevan logo, link ni escena de casino. Las personas fotorrealistas hechas con IA llevan la etiqueta de IA de Instagram. Un lector guatemalteco revisa todo el español.</p>
+  <h3>Semana por semana</h3>
+  <p class="sub">Semana que empieza. Nada se publica antes de que existan las cuentas y digas que sí. Los videos que aún no están hechos no tienen semana; los espacios libres de las semanas siguientes son para posts nuevos del radar diario.</p>
+  <div class="scroll"><table class="vgrid"><thead><tr><th>Cuenta</th><th>22 dic</th><th>29 dic</th><th>5 ene</th><th>12 ene</th><th>19 ene</th><th>26 ene</th><th>2 feb</th><th>9 feb</th></tr></thead><tbody><tr style="--c:var(--pink)"><th scope="row"><span class="vdot"></span>Las del 666</th><td><a class="vchip" href="#v-lucky666_reveal_posts-es">Presentaciones (5)</a></td><td></td><td><a class="vchip" href="#v-brazino_spot-es">Spot estilo Brazino</a></td><td><a class="vchip" href="#v-lucky666_pilot-es">Escenas del piloto</a></td><td><a class="vchip" href="#v-una_mas-es">Una más, en vivo</a></td><td></td><td></td><td></td></tr><tr style="--c:var(--cyan)"><th scope="row"><span class="vdot"></span>La Sala X</th><td><a class="vchip" href="#v-chipstorm-es">Chip Storm</a><a class="vchip" href="#v-gta_x01-es">X01 Cargando</a></td><td><a class="vchip" href="#v-casino_shorts-es">Casino Shorts, 2 por semana</a></td><td><a class="vchip" href="#v-gta_x03-es">X03 Los de siempre</a></td><td><a class="vchip" href="#v-gta_x04-es">X04 La llave</a></td><td><a class="vchip" href="#v-vip_promo-es">VIP 01–07, uno por semana</a></td><td><a class="vchip" href="#v-rio_fortuna_rf02-es">RF02 Próxima parada</a></td><td></td><td></td></tr><tr style="--c:var(--yel)"><th scope="row"><span class="vdot"></span>Pura Suerte</th><td><a class="vchip" href="#v-memes-es">Memes 01–09, 3 por semana</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr style="--c:var(--grn)"><th scope="row"><span class="vdot"></span>¿A Quién Le Vas?</th><td><a class="vchip" href="#v-wybo_ep01-es">WYBO EP01</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="vgrp" style="--c:var(--pink)"><h3><span class="vdot"></span>Las del 666</h3><p class="sub">Material de Lucky 666: las cinco inquilinas como estilo de vida, nunca en una mesa.</p><div class="vcards"><article class="vcard" id="v-lucky666_reveal_posts-es">
+  <div class="vth"><img src="assets/videos/lucky666_reveal_posts.jpg" alt="Lucky 666 reveal posts" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--grn)">Listo</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 reveal posts</h4>
+    <p class="vmeta">5 posts de foto · 4:5 · fotos</p>
+    <p class="vwhat">Un post por inquilina para abrir la cuenta: quién es y cuál puerta es la suya. Fotos, ya están en la página de Lucky 666.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Etiqueta de IA en Instagram (personas fotorrealistas)</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    
+    <p class="vwk">Se publica la semana del 22 dic</p>
+  </div>
+</article><article class="vcard" id="v-brazino_spot-es">
+  <div class="vth"><img src="assets/videos/brazino_spot.jpg" alt="Lucky 666 30 s spot (Brazino structure)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 30 s spot (Brazino structure)</h4>
+    <p class="vmeta">30 s · 16:9 · español en pantalla, guiado por la música</p>
+    <p class="vwhat">Las cinco mujeres con la canción &quot;Taka Riddim&quot;, cortado sobre la estructura del spot de Brazino 777.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Recorte vertical 9:16 (hoy es 16:9)</li><li>Quitar la X de la esquina; logo solo en la tarjeta final</li><li>Tarjeta final +21 al final</li><li>El corte de TikTok quita el neón de RULETA</li><li>Etiqueta de IA en Instagram (personas fotorrealistas)</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Tu revisión de las caras en v16; sí o no al recorte vertical.</p></div>
+    <p class="vwk">Se publica la semana del 5 ene</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_pilot-es">
+  <div class="vth"><img src="assets/videos/lucky666_pilot.jpg" alt="Lucky 666 pilot, &quot;Candela dumped&quot;" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">En proceso</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 pilot, &quot;Candela dumped&quot;</h4>
+    <p class="vmeta">3 min 31 s · 16:9 · español, subtítulos en inglés</p>
+    <p class="vwhat">El piloto de la comedia, los 73 clips en MAGI-2. En la cuenta sale como escenas verticales cortas, un momento chistoso cada una.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Terminar el corte v3 (cuatro filas en re-escenificación)</li><li>Sacar 5–6 escenas verticales de v3, con subtítulos</li><li>Tarjeta final +21 al final</li><li>Etiqueta de IA en Instagram (personas fotorrealistas)</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Tu revisión de la previz re-escenificada de las filas 46, 21, 38b y 39; luego unos 40 créditos.</p></div>
+    <p class="vwk">Se publica la semana del 12 ene</p>
+  </div>
+</article><article class="vcard" id="v-una_mas-es">
+  <div class="vth"><img src="assets/videos/una_mas.jpg" alt="Una más, en vivo (Yesi and Lupe)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">En proceso</span></div>
+  <div class="vbd">
+    <h4>Una más, en vivo (Yesi and Lupe)</h4>
+    <p class="vmeta">Corto vertical · 8 momentos · español</p>
+    <p class="vwhat">Yesi y Lupe en una noche de lluvia con un equipo de noticias. Cinco fotos aprobadas, existen tres clips, el primer corte sacó 6.5.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Terminar los clips y la voz de S3; el corte debe llegar a 8/10</li><li>Debe verse como vida nocturna, no casino, para esta cuenta</li><li>Tarjeta final +21 al final</li><li>Etiqueta de IA en Instagram (personas fotorrealistas)</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>La muñeca del listón: las fotos muestran la derecha, el perfil dice izquierda. Un oyente nativo de español.</p></div>
+    <p class="vwk">Se publica la semana del 19 ene</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_movein-es">
+  <div class="vth"><img src="assets/videos/lucky666_movein.jpg" alt="Lucky 666 move-in clips" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--vio)">Solo guion o storyboard</span></div>
+  <div class="vbd">
+    <h4>Lucky 666 move-in clips</h4>
+    <p class="vmeta">5 guiones · unos 45 s cada uno · nada filmado</p>
+    <p class="vwhat">Una historia en personaje por cada inquilina que se muda. Los guiones están escritos; aún no hay video.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Previz y tu OK antes de cualquier clip (regla de 3+ tomas)</li><li>Tarjeta final +21 al final</li><li>Etiqueta de IA en Instagram (personas fotorrealistas)</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Leer LEON_READ.md y las cuatro propuestas de canon.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-lucky666_scene_clips-es">
+  <div class="vth"><img src="assets/videos/lucky666_scene_clips.jpg" alt="Pilot scene clips, first version" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">En pausa</span></div>
+  <div class="vbd">
+    <h4>Pilot scene clips, first version</h4>
+    <p class="vmeta">6 clips · 9:16 · español, subtítulos integrados</p>
+    <p class="vwhat">Seis escenas verticales cortadas el 24 de noviembre del piloto anterior. El piloto en MAGI-2 las reemplaza.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>No publicar: volver a cortar los mismos momentos del piloto v3</li></ul></div>
+    
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-dance_remake_a-es">
+  <div class="vth"><img src="assets/videos/dance_remake_a.jpg" alt="Dance remake A" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">En pausa</span></div>
+  <div class="vbd">
+    <h4>Dance remake A</h4>
+    <p class="vmeta">5 s prueba · 480p · sin sonido</p>
+    <p class="vwhat">Un clip de prueba de la tropa de Xsino bailando, hecho a partir de un mapa de profundidad.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Re-elenco: cada bailarina una mujer distinta del elenco</li><li>Render en calidad completa</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Luz verde al re-elenco con 18 mujeres distintas del elenco.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--cyan)"><h3><span class="vdot"></span>La Sala X</h3><p class="sub">La única cuenta abiertamente de XSINO: elenco anime, spots de juego, anuncios. Los cortes con logo todo el tiempo se quedan en Instagram y Facebook.</p><div class="vcards"><article class="vcard" id="v-chipstorm-es">
+  <div class="vth"><img src="assets/videos/chipstorm.jpg" alt="Chip Storm (Kairo and Draco)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>Chip Storm (Kairo and Draco)</h4>
+    <p class="vmeta">34.8 s · 9:16 · español en pantalla</p>
+    <p class="vwhat">Kairo y Draco en una tormenta de fichas, cortado al ritmo. La mejor apertura para La Sala X.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Calificación de Edie y revisión de oído de los efectos</li><li>Instagram y Facebook mantienen la X; el corte de TikTok no la lleva</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>S8: recortar o aceptar. Sí o no a 25 créditos para repetir KF06 y KF08.</p></div>
+    <p class="vwk">Se publica la semana del 22 dic</p>
+  </div>
+</article><article class="vcard" id="v-gta_x01-es">
+  <div class="vth"><img src="assets/videos/gta_x01.jpg" alt="X01 «CARGANDO…»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>X01 «CARGANDO…»</h4>
+    <p class="vmeta">15 s · 9:16 · español</p>
+    <p class="vwhat">El primero de los spots estilo juego de mundo abierto, con Yesi, Draco y Merengue. Aprovecha la ola de GTA VI.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>QA de Edie, luego quitar _DRAFT del archivo</li><li>Corte para TikTok: sin X, logo, link ni escena de casino</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Viste la v3 por última vez; ver la v5.</p></div>
+    <p class="vwk">Se publica la semana del 22 dic</p>
+  </div>
+</article><article class="vcard" id="v-casino_shorts-es">
+  <div class="vth"><img src="assets/videos/casino_shorts.jpg" alt="Casino Shorts 1–10" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>Casino Shorts 1–10</h4>
+    <p class="vmeta">10 cortos · 22–31 s · 9:16 · español, subtítulos en inglés</p>
+    <p class="vwhat">Diez cortos de comedia con las mujeres de Lucky 666 sobre jugar con responsabilidad. Con toda la marca.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Solo Instagram y Facebook: el logo sale desde la toma 2 y las escenas son en un casino</li><li>Pesos o quetzales para Guatemala</li><li>Revisión de oído de seis líneas (404, 601, 602, 802, 803, 1008)</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Lector de español, pesos o quetzales, el bingo del Short 5, los 17 frijoles del Short 10 y tu OK. Dijiste que aún no se publiquen.</p></div>
+    <p class="vwk">Se publica la semana del 29 dic</p>
+  </div>
+</article><article class="vcard" id="v-gta_x03-es">
+  <div class="vth"><img src="assets/videos/gta_x03.jpg" alt="X03 «LOS DE SIEMPRE»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>X03 «LOS DE SIEMPRE»</h4>
+    <p class="vmeta">20 s · 9:16 · español</p>
+    <p class="vwhat">Draco y Yesi presentan a la banda a cámara.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>QA de Edie, luego quitar _DRAFT del archivo</li><li>Corte para TikTok: sin X, logo, link ni escena de casino</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Sí a quitar _DRAFT (dijiste que la v3 estaba &quot;pretty good&quot;).</p></div>
+    <p class="vwk">Se publica la semana del 5 ene</p>
+  </div>
+</article><article class="vcard" id="v-gta_x04-es">
+  <div class="vth"><img src="assets/videos/gta_x04.jpg" alt="X04 «LA LLAVE»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>X04 «LA LLAVE»</h4>
+    <p class="vmeta">28 s · 9:16 · voces en español</p>
+    <p class="vwhat">Un spot de valet con cuatro líneas habladas.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Corregir la toma A5: muestra el carro de Yesi (regla de manejo)</li><li>Corte para TikTok: sin X, logo, link ni escena de casino</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Tu OK a la v3 y la decisión sobre la toma A5.</p></div>
+    <p class="vwk">Se publica la semana del 12 ene</p>
+  </div>
+</article><article class="vcard" id="v-vip_promo-es">
+  <div class="vth"><img src="assets/videos/vip_promo.jpg" alt="VIP Promo 01–07 (Kairo, Vega, Nyx)" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>VIP Promo 01–07 (Kairo, Vega, Nyx)</h4>
+    <p class="vmeta">7 spots · 38–46 s · 9:16 · español</p>
+    <p class="vwhat">Siete comerciales VIP con el elenco anime. Están en la página de Xsino; nunca se publicaron en redes.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Confirmar la tarjeta +21; agregar &quot;Aplican términos y condiciones&quot; a la oferta VIP</li><li>Solo Instagram y Facebook: una oferta VIP es marketing de apuestas</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Cuál VIP-04 es el final: las notas dicen que el publicado salió mal y se está rehaciendo.</p></div>
+    <p class="vwk">Se publica la semana del 19 ene</p>
+  </div>
+</article><article class="vcard" id="v-rio_fortuna_rf02-es">
+  <div class="vth"><img src="assets/videos/rio_fortuna_rf02.jpg" alt="Rio Fortuna RF02 «PRÓXIMA PARADA»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>Rio Fortuna RF02 «PRÓXIMA PARADA»</h4>
+    <p class="vmeta">24 s · 9:16 · español</p>
+    <p class="vwhat">La banda de Rio Fortuna en una pelea en un tren.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Elegir v2 o v2b</li><li>Corte para TikTok: sin X, logo, link ni escena de casino</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>¿v2 o v2b?</p></div>
+    <p class="vwk">Se publica la semana del 26 ene</p>
+  </div>
+</article><article class="vcard" id="v-rio_fortuna_rf05-es">
+  <div class="vth"><img src="assets/videos/rio_fortuna_rf05.jpg" alt="Rio Fortuna RF05 «CAMBIO DE TURNO»" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">En proceso</span></div>
+  <div class="vbd">
+    <h4>Rio Fortuna RF05 «CAMBIO DE TURNO»</h4>
+    <p class="vmeta">29.9 s animatic · 9:16 · español</p>
+    <p class="vwhat">Animatic de historia: clips existentes reordenados, cinco pizarras en lugar de tomas nuevas. Storyboard aprobado el 7 de diciembre.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Generar las cinco tomas que faltan</li><li>Tarjeta final +21 al final</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Un sí escrito a unos 50 créditos (nueva cotización 9:16).</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-kaiju_previz-es">
+  <div class="vth"><img src="assets/videos/kaiju_previz.jpg" alt="Kaiju: Merengue grows into a giant" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">En proceso</span></div>
+  <div class="vbd">
+    <h4>Kaiju: Merengue grows into a giant</h4>
+    <p class="vmeta">22 s · 9:16 · primera pasada sin sonido</p>
+    <p class="vwhat">El dragoncito de Yesi crece hasta ser gigante. Primera pasada en MAGI-2, sin sonido, no es final.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Aprobar o arreglar la escala del gigante</li><li>Diseño de sonido</li><li>Tarjeta final +21 al final</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Aprobar la escala de 8 m del gigante, o unos 30 créditos para agrandar la previz.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-heist_x04-es">
+  <div class="vth"><img src="assets/videos/heist_x04.jpg" alt="Heist X04: Yesi&#x27;s holdup" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--cyan)">En proceso</span></div>
+  <div class="vbd">
+    <h4>Heist X04: Yesi&#x27;s holdup</h4>
+    <p class="vmeta">Solo previz · 3 tomas</p>
+    <p class="vwhat">Previz de acción de Yesi y el dragón asaltando al crupier. Califica 5–6/10, abajo de la meta de 8.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>La previz debe llegar a 8/10 antes de generar más</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>SH020: asalto con keyframe fijo, o salto a la mesa. 150.8 créditos gastados hasta ahora.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-gta_x02_x05_x06-es">
+  <div class="vth"><img src="assets/videos/gta_x02_x05_x06.jpg" alt="X02, X05, X06 (open-world style)" loading="lazy" style="object-position:50% 0%"><span class="vst" style="--s:var(--vio)">Solo guion o storyboard</span></div>
+  <div class="vbd">
+    <h4>X02, X05, X06 (open-world style)</h4>
+    <p class="vmeta">3 spots · solo storyboards</p>
+    <p class="vwhat">«LOS LENTES», «PRÓXIMA PARADA» y «HORA DE IRSE»: storyboards y primeros cuadros, sin clips.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Tu OK a cada storyboard, luego generar</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Aprobar cada storyboard.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-kairo_anime_test-es">
+  <div class="vth"><img src="assets/videos/kairo_anime_test.jpg" alt="Kairo anime test" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--vio)">Solo guion o storyboard</span></div>
+  <div class="vbd">
+    <h4>Kairo anime test</h4>
+    <p class="vmeta">5 s prueba · solo previz</p>
+    <p class="vwhat">Una prueba planeada de Kairo corriendo por la pared. Solo existe la previz en Blender.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Conector de Higgsfield en la cuenta de Lucifer Gaming</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Sí a la prueba de 12.5 créditos.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--yel)"><h3><span class="vdot"></span>Pura Suerte</h3><p class="sub">Plantillas reconocibles con un chiste de suerte. Texto arriba, imagen al centro, barra abajo.</p><div class="vcards"><article class="vcard" id="v-memes-es">
+  <div class="vth"><img src="assets/videos/memes.jpg" alt="Memes 01–09" loading="lazy" style="object-position:50% 20%"><span class="vst" style="--s:var(--grn)">Listo</span></div>
+  <div class="vbd">
+    <h4>Memes 01–09</h4>
+    <p class="vmeta">9 posts de foto · 4:5 · español</p>
+    <p class="vwhat">Nueve memes de suerte en plantillas conocidas, con las mujeres de Lucky 666.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Solo Instagram y Facebook, sin promocionar</li><li>Revisión del español por un lector guatemalteco</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Luz verde por post y el link de la bio.</p></div>
+    <p class="vwk">Se publica la semana del 22 dic</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--grn)"><h3><span class="vdot"></span>¿A Quién Le Vas?</h3><p class="sub">Posts de escoger bando alrededor de partidos reales. El comentario fijado lleva el link al canal.</p><div class="vcards"><article class="vcard" id="v-wybo_ep01-es">
+  <div class="vth"><img src="assets/videos/wybo_ep01.jpg" alt="Who You Betting On? EP01" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--yel)">Necesita un ajuste</span></div>
+  <div class="vbd">
+    <h4>Who You Betting On? EP01</h4>
+    <p class="vmeta">24.2 s · 9:16 · inglés en pantalla</p>
+    <p class="vwhat">Futbol de box con material encontrado y gráficos de escoger bando: la pieza principal de la cuenta de deportes. Sale la semana de la final de la Liga Nacional.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Texto en pantalla en español para Guatemala</li><li>Tarjeta +21 en Instagram y Facebook; sin logo en TikTok ni YouTube</li><li>Solo existe un episodio: hacer del EP02 en adelante con el banco de la serie para publicar cada semana</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Comentario fijado A o B, cuál página, español o no.</p></div>
+    <p class="vwk">Se publica la semana del 22 dic</p>
+  </div>
+</article></div></div><div class="vgrp" style="--c:var(--gold)"><h3><span class="vdot"></span>XSINO</h3><p class="sub">Demasiado marcados para una cuenta de tendencia: logo todo el tiempo o hechos como anuncio pagado. Van en la página propia de Xsino o como anuncios, no en las cuatro cuentas.</p><div class="vcards"><article class="vcard" id="v-newscast_chase-es">
+  <div class="vth"><img src="assets/videos/newscast_chase.jpg" alt="Newscast chase ad" loading="lazy" style="object-position:50% 0%"><span class="vst" style="--s:var(--vio)">Solo guion o storyboard</span></div>
+  <div class="vbd">
+    <h4>Newscast chase ad</h4>
+    <p class="vmeta">Unos 50 s · solo fotos y previz</p>
+    <p class="vwhat">Un anuncio de noticiero falso: Citlali escapa de la policía. 15 fotos aprobadas, sin clips.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>Hecho como anuncio: va en la página propia de Xsino o pagado</li><li>Previz en Blender y tu OK antes de cualquier clip</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>¿La apertura se lee como noticia? ¿Citlali o Yesi? Una grabación de pantalla de la app de Xsino de 6–10 s.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article><article class="vcard" id="v-aos_opening-es">
+  <div class="vth"><img src="assets/videos/aos_opening.jpg" alt="Age of Silence opening montage" loading="lazy" style="object-position:50% 35%"><span class="vst" style="--s:var(--mute)">En pausa</span></div>
+  <div class="vbd">
+    <h4>Age of Silence opening montage</h4>
+    <p class="vmeta">80 s · 16:9 · versiones en español e inglés</p>
+    <p class="vwhat">Un montaje de revisión de las imágenes del mundo de Nex Angeles. Material del universo, no un anuncio.</p>
+    <div class="vfit"><b>Antes de publicar</b><ul><li>El marketing nunca usa X Corp, clases Cívicas ni Ascensión como ofertas</li><li>Corte vertical si se llega a publicar</li></ul></div>
+    <div class="vw"><b>Esperando tu decisión</b><p>Revisar la hoja de contactos de las primeras seis.</p></div>
+    <p class="vwk">Sin fecha</p>
+  </div>
+</article></div></div>
+  <h3>Lo que espera tu decisión</h3>
+  <ol class="vwaits"><li><a href="#v-brazino_spot-es">Lucky 666 30 s spot (Brazino structure)</a>: Tu revisión de las caras en v16; sí o no al recorte vertical.</li><li><a href="#v-lucky666_pilot-es">Lucky 666 pilot, &quot;Candela dumped&quot;</a>: Tu revisión de la previz re-escenificada de las filas 46, 21, 38b y 39; luego unos 40 créditos.</li><li><a href="#v-una_mas-es">Una más, en vivo (Yesi and Lupe)</a>: La muñeca del listón: las fotos muestran la derecha, el perfil dice izquierda. Un oyente nativo de español.</li><li><a href="#v-lucky666_movein-es">Lucky 666 move-in clips</a>: Leer LEON_READ.md y las cuatro propuestas de canon.</li><li><a href="#v-dance_remake_a-es">Dance remake A</a>: Luz verde al re-elenco con 18 mujeres distintas del elenco.</li><li><a href="#v-chipstorm-es">Chip Storm (Kairo and Draco)</a>: S8: recortar o aceptar. Sí o no a 25 créditos para repetir KF06 y KF08.</li><li><a href="#v-gta_x01-es">X01 «CARGANDO…»</a>: Viste la v3 por última vez; ver la v5.</li><li><a href="#v-casino_shorts-es">Casino Shorts 1–10</a>: Lector de español, pesos o quetzales, el bingo del Short 5, los 17 frijoles del Short 10 y tu OK. Dijiste que aún no se publiquen.</li><li><a href="#v-gta_x03-es">X03 «LOS DE SIEMPRE»</a>: Sí a quitar _DRAFT (dijiste que la v3 estaba &quot;pretty good&quot;).</li><li><a href="#v-gta_x04-es">X04 «LA LLAVE»</a>: Tu OK a la v3 y la decisión sobre la toma A5.</li><li><a href="#v-vip_promo-es">VIP Promo 01–07 (Kairo, Vega, Nyx)</a>: Cuál VIP-04 es el final: las notas dicen que el publicado salió mal y se está rehaciendo.</li><li><a href="#v-rio_fortuna_rf02-es">Rio Fortuna RF02 «PRÓXIMA PARADA»</a>: ¿v2 o v2b?</li><li><a href="#v-rio_fortuna_rf05-es">Rio Fortuna RF05 «CAMBIO DE TURNO»</a>: Un sí escrito a unos 50 créditos (nueva cotización 9:16).</li><li><a href="#v-kaiju_previz-es">Kaiju: Merengue grows into a giant</a>: Aprobar la escala de 8 m del gigante, o unos 30 créditos para agrandar la previz.</li><li><a href="#v-heist_x04-es">Heist X04: Yesi&#x27;s holdup</a>: SH020: asalto con keyframe fijo, o salto a la mesa. 150.8 créditos gastados hasta ahora.</li><li><a href="#v-gta_x02_x05_x06-es">X02, X05, X06 (open-world style)</a>: Aprobar cada storyboard.</li><li><a href="#v-kairo_anime_test-es">Kairo anime test</a>: Sí a la prueba de 12.5 créditos.</li><li><a href="#v-memes-es">Memes 01–09</a>: Luz verde por post y el link de la bio.</li><li><a href="#v-wybo_ep01-es">Who You Betting On? EP01</a>: Comentario fijado A o B, cuál página, español o no.</li><li><a href="#v-newscast_chase-es">Newscast chase ad</a>: ¿La apertura se lee como noticia? ¿Citlali o Yesi? Una grabación de pantalla de la app de Xsino de 6–10 s.</li><li><a href="#v-aos_opening-es">Age of Silence opening montage</a>: Revisar la hoja de contactos de las primeras seis.</li></ol>
+  <h3>Después: videos de Lucifer Gaming</h3><p class="sub">Aún sin lugar. Entran cuando el plan se copie a Lucifer Gaming en la semana 10.</p><ul class="vlater"><li><b>Fast Crash and Plinko commercials</b>: Spots de juegos instantáneos, paquete v7d (20 de noviembre).</li><li><b>Lucifer cosplay remake</b>: Remake de un reel de 13 s, fix2 hecho el 6 de diciembre, sin publicar.</li><li><b>Oakley edit in Lucifer branding</b>: Borrador 5 enviado el 8 de diciembre.</li><li><b>&quot;Going Up&quot; (Greed)</b>: Película 1 de la serie de los siete pecados, borrador en Blender, 2:14 (3 de diciembre).</li></ul>
+  <p class="note vrules">Fuera del plan: el spot de Halloween v9A3 (entregado el 28 de octubre) usa el look de Catrina, que el canon ahora prohíbe todo el año.</p>
+</div></section><section class="tab" data-tab="plan"><section class="band">
 <div class="wrap">
   <h2>Cómo cada post lleva de vuelta a Xsino</h2>
   <p class="job">Seis puntos de contacto, desde la primera vista hasta un registro contado. El logo aparece una vez, al final, donde la plataforma lo permite.</p>
@@ -1392,7 +1911,7 @@ html:not(.es) [data-lang=es],html.es [data-lang=en]{display:none!important}
     const id = decodeURIComponent(location.hash.slice(1)) || 'overview';
     const m = main();
     const tabs = [...m.querySelectorAll('.tab')];
-    let el = m.querySelector('.tab[data-tab="' + CSS.escape(id) + '"]') || (lang === 'en' ? document.getElementById(id) : null);
+    let el = m.querySelector('.tab[data-tab="' + CSS.escape(id) + '"]') || m.querySelector('#' + CSS.escape(id));
     const tab = (el && el.closest('.tab')) || tabs[0];
     if (!el) el = tab;
     tabs.forEach(t => t.hidden = t !== tab);
