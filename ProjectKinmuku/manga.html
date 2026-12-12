@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Kinmuku 金無垢 — Manga · Ch 01–14</title>
+<meta name="description" content="Kinmuku (金無垢) — Part One: The Night Parade. Read the full manga, Prologue to Chapter 13.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--panel:#131317;--line:#26262d;--fg:#ece8df;--dim:#8d8a82;--gold:#d6b25e;--bar:56px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+#bar{position:fixed;top:0;left:0;right:0;z-index:30;padding:var(--sat) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));background:rgba(10,10,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .25s ease}
+#bar.hide{transform:translateY(-100%)}
+.row{height:var(--bar);display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto}
+.title{font-family:"Shippori Mincho",Inter,serif;font-weight:600;letter-spacing:.04em;color:var(--gold);white-space:nowrap;text-decoration:none;font-size:17px}
+.title small{font-family:Inter,sans-serif;color:var(--dim);font-weight:400;letter-spacing:0;font-size:12px;margin-left:6px}
+.back{color:var(--dim);text-decoration:none;font-size:13px;white-space:nowrap;padding:8px 4px}
+.back:hover{color:var(--fg)}
+.sp{flex:1}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:38px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#44444f}
+.btn.on{border-color:var(--gold);color:var(--gold)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.gold{background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:600}
+select.btn{max-width:210px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;padding-right:12px}
+#counter{white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px;min-width:78px;text-align:center}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0;transition:width .15s}
+#stage{padding-top:calc(var(--bar) + var(--sat));padding-bottom:var(--sab)}
+.chhead{max-width:900px;margin:0 auto;padding:30px 16px 14px;text-align:center}
+.chhead .k{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.chhead h1{font-family:"Shippori Mincho",Inter,serif;font-size:clamp(22px,5vw,32px);margin:6px 0 4px;font-weight:600}
+.chhead .m{color:var(--dim);font-size:13px}
+.navrow{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;gap:10px}
+.navrow .btn{flex:1;justify-content:center;padding:14px 12px;font-size:15px}
+.navrow.big .btn{min-height:54px}
+#pages{margin:0 auto;max-width:900px;width:100%}
+#pages.full{max-width:none}
+#pages img{display:block;width:100%;height:auto;background:#111}
+.foot{text-align:center;color:#5d5b56;font-size:12px;padding:26px 16px calc(36px + var(--sab));letter-spacing:.05em}
+#cont{max-width:900px;margin:0 auto;padding:8px 16px 0}
+#cont a{display:block;padding:12px 14px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);text-decoration:none;text-align:center}
+/* page mode */
+body.pm{overflow:hidden;height:100dvh}
+body.pm #stage{position:fixed;inset:0;padding:0}
+#single{position:fixed;inset:var(--bar) 0 calc(60px + var(--sab)) 0;top:calc(var(--bar) + var(--sat));display:none;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom;transition:top .25s}
+body.pm.nobar #single{top:0}
+body.pm #single{display:flex}
+#single img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+#single.full img{width:100%;height:100%}
+.edge{position:absolute;top:0;bottom:0;width:30%;z-index:2}
+.edge.l{left:0;cursor:w-resize}.edge.r{right:0;cursor:e-resize}
+.edge.c{left:30%;width:40%;cursor:pointer}
+#pbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(60px + var(--sab));padding:0 10px var(--sab);background:rgba(10,10,12,.94);border-top:1px solid var(--line);align-items:center;justify-content:center;gap:8px}
+body.pm #pbar{display:flex}
+body.pm #scrollonly,body.pm .foot,body.pm #cont{display:none}
+body:not(.pm) #single{display:none}
+#totop{position:fixed;right:14px;bottom:calc(18px + var(--sab));z-index:25;width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--gold);color:var(--gold);display:none;font-size:20px;align-items:center;justify-content:center}
+#totop.show{display:flex}body.pm #totop{display:none}
+/* drawer */
+#veil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none}
+#veil.open{display:block}
+#drawer{position:fixed;z-index:41;top:0;bottom:0;left:0;width:min(420px,92vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .25s;display:flex;flex-direction:column;padding-top:var(--sat)}
+#drawer.open{transform:none}
+#drawer header{padding:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+#drawer header b{color:var(--gold);font-family:"Shippori Mincho",serif;font-size:18px}
+#list{overflow:auto;flex:1;padding:6px 8px calc(16px + var(--sab));overscroll-behavior:contain}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 10px}
+.item:hover{background:#1b1b21}
+.item.cur{background:#1d1a12;outline:1px solid #4a3f20}
+.item .n{color:var(--gold);font-variant-numeric:tabular-nums;width:46px;flex:none;font-size:13px}
+.item .t{flex:1;min-width:0}
+.item .t span{display:block;color:var(--dim);font-size:12px}
+.item .pc{color:var(--dim);font-size:12px;white-space:nowrap}
+.arc{color:var(--dim);font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:14px 12px 4px}
+@media(max-width:640px){.title small,#modebtn .lbl,#fitbtn .lbl{display:none}.back{font-size:12px}.bk,.pw{display:none}#counter{min-width:0;white-space:nowrap}.row{gap:6px}.btn{padding:8px 9px}select.btn{flex:1;min-width:0;max-width:none}.sp{display:none}}
+@media(max-width:420px){.title{display:none}}
+</style>
+</head>
+<body>
+<header id="bar">
+  <div class="row">
+    <a class="back" href="./index.html" aria-label="Back to Kinmuku Codex">←<span class="bk"> Kinmuku Codex</span></a>
+    <a class="title" href="#" id="home">金無垢 Kinmuku<small>Manga</small></a>
+    <span class="sp"></span>
+    <select id="sel" class="btn" aria-label="Chapter"></select>
+    <span id="counter">–</span>
+    <button class="btn" id="fitbtn" title="Fit width / full width">⇔<span class="lbl">Fit</span></button>
+    <button class="btn" id="modebtn" title="Scroll / Page mode">▤<span class="lbl">Scroll</span></button>
+    <button class="btn" id="menubtn" aria-label="Chapters">☰</button>
+  </div>
+  <div id="prog"></div>
+</header>
+
+<main id="stage">
+  <div id="scrollonly">
+    <div id="cont"></div>
+    <div class="chhead" id="chhead"></div>
+    <div class="navrow" id="navtop"></div>
+    <div id="pages"></div>
+    <div class="navrow big" id="navbot"></div>
+    <div class="navrow"><button class="btn" id="up2">↑ Back to top</button><button class="btn" id="chs2">☰ All chapters</button></div>
+  </div>
+  <div id="single"><div class="edge l"></div><div class="edge c"></div><div class="edge r"></div><img id="simg" alt=""></div>
+  <div class="foot">Kinmuku · Produced by next-frame.agency</div>
+</main>
+<div id="pbar">
+  <button class="btn" id="pch">«<span class="lbl"> Ch</span></button>
+  <button class="btn" id="pp">‹ Prev</button>
+  <span id="counter2" style="color:var(--dim);min-width:84px;text-align:center;font-size:13px"></span>
+  <button class="btn gold" id="pn">Next ›</button>
+  <button class="btn" id="nch"><span class="lbl">Ch </span>»</button>
+</div>
+<button id="totop" aria-label="Back to top">↑</button>
+<div id="veil"></div>
+<aside id="drawer" aria-label="Chapters"><header><b>Chapters</b><button class="btn" id="close">✕</button></header><div id="list"></div></aside>
+
+<script>
+const DATA={"chapters":[{"id":"ch01","num":"Ch 01","title":"Prologue: The Way of the Night Parade","jp":"序章","arc":"Episode 1 · The Half Beat","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch02","num":"Ch 02","title":"Chapter 1: The Moment He Stopped","jp":"","arc":"Episode 1 · The Half Beat","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch03","num":"Ch 03","title":"Chapter 2: The Night Left Behind","jp":"","arc":"Episode 2 · The Left-Behind","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch04","num":"Ch 04","title":"Chapter 3: The Observer's Terms","jp":"","arc":"Episode 2 · The Left-Behind","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564},{"f":"p09.webp","w":880,"h":1564}]},{"id":"ch05","num":"Ch 05","title":"Chapter 4: Reasons to Stay","jp":"","arc":"Episode 3 · Reasons to Stay","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564}]},{"id":"ch06","num":"Ch 06","title":"Chapter 5: The Price of Not Answering","jp":"","arc":"Episode 3 · Reasons to Stay","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564},{"f":"p09.webp","w":880,"h":1564}]},{"id":"ch07","num":"Ch 07","title":"Chapter 6: The King's Gaze","jp":"","arc":"Episode 4 · The King's Gaze","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564}]},{"id":"ch08","num":"Ch 08","title":"Chapter 7: The Fang of Loyalty","jp":"","arc":"Episode 4 · The King's Gaze","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch09","num":"Ch 09","title":"Chapter 8: The Shape of Resentment","jp":"","arc":"Episode 5 · The Shape of Resentment","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch10","num":"Ch 10","title":"Chapter 9: The Weight of Order","jp":"","arc":"Episode 6 · Order and the Mind","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch11","num":"Ch 11","title":"Chapter 10: The Parade's Mind","jp":"","arc":"Episode 6 · Order and the Mind","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564}]},{"id":"ch12","num":"Ch 12","title":"Chapter 11: Someone Must Remain","jp":"","arc":"Episode 7 · The First Light","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564},{"f":"p09.webp","w":880,"h":1564}]},{"id":"ch13","num":"Ch 13","title":"Chapter 12: The Last Bearing","jp":"","arc":"Episode 8 · Golden Stillness","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564},{"f":"p09.webp","w":880,"h":1564},{"f":"p10.webp","w":880,"h":1564}]},{"id":"ch14","num":"Ch 14","title":"Chapter 13: Golden Stillness (finale)","jp":"","arc":"Episode 8 · Golden Stillness","pages":[{"f":"p01.webp","w":880,"h":1564},{"f":"p02.webp","w":880,"h":1564},{"f":"p03.webp","w":880,"h":1564},{"f":"p04.webp","w":880,"h":1564},{"f":"p05.webp","w":880,"h":1564},{"f":"p06.webp","w":880,"h":1564},{"f":"p07.webp","w":880,"h":1564},{"f":"p08.webp","w":880,"h":1564},{"f":"p09.webp","w":880,"h":1564},{"f":"p10.webp","w":880,"h":1564},{"f":"p11.webp","w":880,"h":1564}]}]};
+const BASE="assets/manga_full/";
+const CH=DATA.chapters;
+const $=id=>document.getElementById(id);
+const KEY="kinmuku.manga.v1";
+let ci=0,pi=0,mode="scroll",fit=true,io=null,lastY=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ci,pi,mode,fit}))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const pad=n=>String(n).padStart(2,"0");
+const src=(c,p)=>BASE+CH[c].id+"/"+CH[c].pages[p].f;
+const label=c=>CH[c].num;
+
+// selectors / drawer
+$("sel").innerHTML=CH.map((c,i)=>'<option value="'+i+'">'+c.num+' · '+c.title+'</option>').join("");
+let arcLast="";
+$("list").innerHTML=CH.map((c,i)=>(c.arc!==arcLast?(arcLast=c.arc,'<div class="arc">'+c.arc+'</div>'):'')+
+ '<button class="item" data-i="'+i+'"><span class="n">'+c.num+'</span><span class="t">'+c.title+(c.jp?' <span>'+c.jp+'</span>':'')+'</span><span class="pc">'+c.pages.length+' pp</span></button>').join("");
+function drawer(o){$("drawer").classList.toggle("open",o);$("veil").classList.toggle("open",o);
+ if(o){document.querySelectorAll(".item").forEach(e=>e.classList.toggle("cur",+e.dataset.i===ci));const cur=document.querySelector(".item.cur");cur&&cur.scrollIntoView({block:"center"})}}
+$("menubtn").onclick=()=>drawer(true);$("chs2").onclick=()=>drawer(true);$("close").onclick=()=>drawer(false);$("veil").onclick=()=>drawer(false);
+$("list").onclick=e=>{const b=e.target.closest(".item");if(b){drawer(false);openCh(+b.dataset.i,0)}};
+$("sel").onchange=e=>openCh(+e.target.value,0);
+
+function navBtns(){
+ const p=ci>0,n=ci<CH.length-1;
+ return '<button class="btn" data-go="prev" '+(p?'':'disabled')+'>← '+(p?'Previous chapter':'Start')+'</button><button class="btn gold" data-go="next" '+(n?'':'disabled')+'>'+(n?'Next chapter →':'The end')+'</button>';
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;openCh(ci+(b.dataset.go==="next"?1:-1),0)});
+
+function hash(){history.replaceState(null,"","#"+CH[ci].id+(pi>0||mode==="page"?"-p"+pad(pi+1):""))}
+function setCounter(){$("counter").innerHTML='<span class="pw">Page </span>'+(pi+1)+" / "+CH[ci].pages.length;$("counter2").textContent=label(ci)+" · "+(pi+1)+"/"+CH[ci].pages.length;
+ $("prog").style.width=((pi+1)/CH[ci].pages.length*100)+"%";$("sel").value=ci;$("pch").disabled=ci===0;$("nch").disabled=ci===CH.length-1;
+ document.title=CH[ci].num+" · "+CH[ci].title+" — Kinmuku Manga"}
+
+function openCh(c,p,noScroll){
+ if(c<0||c>=CH.length)return;
+ ci=c;pi=Math.max(0,Math.min(p,CH[c].pages.length-1));
+ const ch=CH[ci];
+ $("chhead").innerHTML='<div class="k">'+ch.num+' · '+ch.arc+'</div><h1>'+ch.title+'</h1><div class="m">'+(ch.jp?ch.jp+' · ':'')+ch.pages.length+' pages</div>';
+ $("navtop").innerHTML=navBtns();$("navbot").innerHTML=navBtns();
+ if(io)io.disconnect();
+ const box=$("pages");box.innerHTML="";
+ ch.pages.forEach((pg,i)=>{const im=new Image();im.width=pg.w;im.height=pg.h;im.alt=ch.num+" page "+(i+1);im.decoding="async";
+  im.loading=i<3?"eager":"lazy";if(i<3)im.fetchPriority="high";im.src=BASE+ch.id+"/"+pg.f;im.dataset.i=i;box.appendChild(im)});
+ io=new IntersectionObserver(es=>{if(mode!=="scroll")return;es.forEach(en=>{if(en.isIntersecting){pi=+en.target.dataset.i;setCounter();hash();save()}})},{rootMargin:"-45% 0px -45% 0px"});
+ box.querySelectorAll("img").forEach(i=>io.observe(i));
+ setCounter();
+ if(mode==="page")showPage();
+ else if(!noScroll){requestAnimationFrame(()=>{if(pi>0){box.children[pi].scrollIntoView({behavior:"instant",block:"start"});window.scrollBy(0,-60)}else window.scrollTo({top:0,behavior:"instant"})})}
+ hash();save();
+ if(!noScroll)showBar(true);
+}
+
+function showPage(){
+ const ch=CH[ci],pg=ch.pages[pi];
+ $("simg").src=src(ci,pi);$("simg").width=pg.w;$("simg").height=pg.h;$("simg").alt=ch.num+" page "+(pi+1);
+ [pi+1,pi+2].forEach(j=>{if(j<ch.pages.length){const x=new Image();x.src=src(ci,j)}});
+ if(pi===ch.pages.length-1&&ci<CH.length-1){const x=new Image();x.src=src(ci+1,0)}
+ setCounter();hash();save();
+}
+function next(){const ch=CH[ci];if(pi<ch.pages.length-1){pi++;showPage()}else if(ci<CH.length-1){openCh(ci+1,0)}}
+function prev(){if(pi>0){pi--;showPage()}else if(ci>0){openCh(ci-1,CH[ci-1].pages.length-1)}}
+$("pn").onclick=next;$("pp").onclick=prev;
+$("pch").onclick=()=>openCh(ci-1,0);$("nch").onclick=()=>openCh(ci+1,0);
+document.querySelector(".edge.l").onclick=prev;document.querySelector(".edge.r").onclick=next;
+document.querySelector(".edge.c").onclick=()=>showBar(document.body.classList.contains("nobar"));
+
+function setMode(m){
+ if(m===mode)return;
+ mode=m;document.body.classList.toggle("pm",m==="page");
+ $("modebtn").innerHTML=(m==="page"?'▯<span class="lbl">Page</span>':'▤<span class="lbl">Scroll</span>');
+ $("modebtn").classList.toggle("on",m==="page");
+ if(m==="page"){document.body.classList.remove("nobar");showBar(true);showPage()}
+ else{document.body.classList.remove("nobar");const p=pi;openCh(ci,p)}
+ save();
+}
+$("modebtn").onclick=()=>setMode(mode==="scroll"?"page":"scroll");
+function applyFit(){$("pages").classList.toggle("full",!fit);$("single").classList.toggle("full",!fit);
+ $("fitbtn").innerHTML='⇔<span class="lbl">'+(fit?'Fit':'Full')+'</span>';$("fitbtn").classList.toggle("on",!fit);}
+$("fitbtn").onclick=()=>{fit=!fit;applyFit();save()};
+
+function showBar(s){$("bar").classList.toggle("hide",!s);document.body.classList.toggle("nobar",!s)}
+window.addEventListener("scroll",()=>{if(mode!=="scroll")return;const y=scrollY;
+ if(y>lastY+8&&y>120)showBar(false);else if(y<lastY-8||y<80)showBar(true);lastY=y;
+ $("totop").classList.toggle("show",y>1200)},{passive:true});
+$("pages").addEventListener("click",()=>showBar($("bar").classList.contains("hide")));
+const top_=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("totop").onclick=top_;$("up2").onclick=top_;
+$("home").onclick=e=>{e.preventDefault();openCh(0,0)};
+
+// keyboard
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="SELECT"||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==="Escape"){drawer(false);return}
+ if(mode==="page"){
+  if(e.key==="ArrowRight"||e.key===" "&&!e.shiftKey){e.preventDefault();next()}
+  else if(e.key==="ArrowLeft"||e.key===" "&&e.shiftKey){e.preventDefault();prev()}
+ }else if(e.key==="ArrowRight"&&e.shiftKey)openCh(ci+1,0);else if(e.key==="ArrowLeft"&&e.shiftKey)openCh(ci-1,0);
+ if(e.key==="m"||e.key==="M")setMode(mode==="scroll"?"page":"scroll");
+});
+// swipe
+let tx=0,ty=0,tt=0;const sg=$("single");
+sg.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;tt=Date.now()},{passive:true});
+sg.addEventListener("touchend",e=>{if(e.touches.length||(window.visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-tt<800){e.preventDefault();dx<0?next():prev()}},{passive:false});
+
+// hash routing
+function parseHash(){const m=/^#ch(\d{1,2})(?:-p(\d{1,3}))?$/i.exec(location.hash);if(!m)return null;const c=+m[1]-1;if(c<0||c>=CH.length)return null;return{c,p:m[2]?Math.max(0,Math.min(+m[2]-1,CH[c].pages.length-1)):0}}
+window.addEventListener("hashchange",()=>{const h=parseHash();if(h&&(h.c!==ci||h.p!==pi)){pi=h.p;if(h.c!==ci)openCh(h.c,h.p,false);else if(mode==="page")showPage();else{$("pages").children[h.p].scrollIntoView({behavior:"smooth"})}}});
+
+// init
+(function(){
+ const s=load();fit=s.fit!==false;applyFit();
+ const h=parseHash();
+ if(s.mode==="page"){mode="scroll";}
+ if(h){openCh(h.c,h.p);}
+ else{
+  openCh(0,0);
+  if(s.ci!=null&&CH[s.ci]&&(s.ci>0||s.pi>0)){
+   const c=document.createElement("a");c.href="#"+CH[s.ci].id+"-p"+pad((s.pi||0)+1);
+   c.textContent="Continue reading "+CH[s.ci].num.replace("Ch ","Ch ")+", Page "+pad((s.pi||0)+1)+" →";
+   $("cont").appendChild(c);
+   c.onclick=e=>{e.preventDefault();$("cont").innerHTML="";openCh(s.ci,s.pi||0)};
+  }
+ }
+ if(s.mode==="page")setMode("page");
+ lastY=scrollY;
+})();
+</script>
+</body>
+</html>
