@@ -4,7 +4,6 @@
 <script src="data.js"></script>
 <script src="demo_kit.js"></script>
 <script src="gallery_data.js"></script>
-<script src="manga_data.js"></script>
 <style>
 :root{
   --ink:#0a0c12; --ink2:#0f121b; --panel:#151824; --panel2:#1b1f2c;
@@ -289,7 +288,7 @@ const NAV = [
   {ico:'詞', hash:'#glossary',   cn:'詞彙',  en:'GLOSSARY'},
   {ico:'映', hash:'#demo',       cn:'示範',  en:'DEMO'},
   {ico:'畫', hash:'#gallery',    cn:'畫集',  en:'ART'},
-  {ico:'漫', hash:'#manga',      cn:'漫畫',  en:'MANGA'},
+  {ico:'漫', hash:'#manga',      cn:'漫畫',  en:'MANGA', href:'./manga.html'},
 ];
 
 // departure order (curation from canon Ch11–13)
@@ -831,118 +830,9 @@ function vGallery(){
     <div style="height:44px"></div>`;
 }
 
-/* ---------------- MANGA ---------------- */
-// Printed pages, not a scroll of stills: white sheet, black gutters, tiered rows of
-// bordered panels, balloons with tails. Plates come from inked/ (ffmpeg-crushed to
-// black-and-white) — a colour film still never reads as manga no matter the layout.
-// English only for now. Text stays live HTML so panels.json remains the script.
-const PAGE_W = 780, PAGE_H = 1104, PAD = 22, GUT = 11;
-const SHEET_W = PAGE_W - PAD*2, SHEET_H = PAGE_H - PAD*2 - 16;   // 16 = page-number strip
-// row width x row height, per panel size. n = how many share the tier.
-const TIER = {full:{n:1,h:430}, wide:{n:1,h:252}, half:{n:2,h:336}, inset:{n:3,h:218}};
-// Crops are pulled off a sibling frame; without a push-in five of them render as the
-// same picture. A panel that wants a specific spot sets src.focus ("30% 65%").
-const MANGA_Z = {full:1.06, wide:1.14, half:1.46, inset:1.9};
-const LETTER = `'Wild Words','CC Wild Words','Comic Sans MS','Segoe UI',sans-serif`;
-const mPending = p => p.pending;  // render-script.mjs stats panels/<id>.png — plate on disk or not.
-
-function mBalloon(b, i){
-  // panels.json carries no speaker coordinates and never more than 2 balloons, so
-  // first sits top-left tailing down-right, second bottom-right tailing up-left.
-  // ponytail: add x/y + tail angle to panels.json the day a panel actually needs it.
-  const top = i === 0;
-  const at = top ? 'top:9px;left:9px' : 'bottom:9px;right:9px';
-  const txt = `font-family:${LETTER};font-size:12.5px;line-height:1.3;color:#000;text-align:center`;
-
-  if(b.type === 'sfx') return `<div style="position:absolute;${at};max-width:52%;font-family:${LETTER};font-size:29px;font-style:italic;font-weight:700;color:#fff;-webkit-text-stroke:2.5px #000;paint-order:stroke;letter-spacing:.02em;transform:rotate(${top?-6:5}deg);pointer-events:none">${esc(b.en)}</div>`;
-
-  if(b.type === 'caption') return `<div style="position:absolute;${at};max-width:56%;background:#fff;border:2px solid #000;padding:6px 9px;font-family:${LETTER};font-size:11.5px;line-height:1.32;color:#000">${esc(b.en)}</div>`;
-
-  // speech / thought / whisper share the bubble; the border and tail carry the difference
-  const edge = b.type === 'thought' ? '2px dashed #000'
-             : b.type === 'whisper' ? '2px dotted #000' : '2.5px solid #000';
-  const tail = b.type === 'thought'
-    ? `<span style="position:absolute;${top?'bottom:-13px;left:22%':'top:-13px;right:22%'};width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #000"></span>
-       <span style="position:absolute;${top?'bottom:-24px;left:16%':'top:-24px;right:16%'};width:6px;height:6px;border-radius:50%;background:#fff;border:2px solid #000"></span>`
-    : `<span style="position:absolute;${top?'bottom:-10px;left:26%':'top:-10px;right:26%'};width:16px;height:16px;background:#fff;border-right:${edge};border-bottom:${edge};transform:rotate(${top?45:-135}deg);margin:${top?'0 0 0 -8px':'0 -8px 0 0'}"></span>`;
-
-  return `<div style="position:absolute;${at};max-width:50%;background:#fff;border:${edge};border-radius:46% 46% 46% 46%/34%;padding:11px 15px 12px;${txt}${b.type==='whisper'?';font-size:11px':''}">
-    ${esc(b.en)}${tail}</div>`;
-}
-
-function mPanel(p, h){
-  const src = p.src.clip || p.src.of;
-  const focus = p.src.focus || 'center';
-  // Only clip-crops share a source frame and need the push-in. A crop of another
-  // PANEL (src.of) is cut on disk already — zooming it again eats the subject.
-  const z = p.src.mode === 'crop' && p.src.clip ? (MANGA_Z[p.size] || 1.3) : 1;
-  const art = mPending(p)
-    ? `<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#fff,#fff 7px,#ececec 7px,#ececec 14px);padding:0 30px;text-align:center">
-        <div style="font-family:${LETTER};font-size:11px;letter-spacing:.16em;color:#666">ART PENDING</div>
-        <div style="font-family:${LETTER};font-size:10.5px;color:#8a8a8a;line-height:1.5">${esc(p.src.why || 'crops off '+p.src.of)}</div>
-      </div>`
-    : `<img src="${KM_PLATES}${p.id}.png" alt="${esc(p.id)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${focus};transform:scale(${z});transform-origin:${focus}">`;
-  return `<div style="position:relative;flex:1;height:${h}px;overflow:hidden;border:2.5px solid #000;background:#fff" title="${esc(`${p.id} · ${src} · ${p.src.pick || p.src.why || ''}`)}">${art}
-    ${p.balloons.map(mBalloon).join('')}</div>`;
-}
-
-// panels -> tiers (a row of same-size panels) -> pages (tiers stacked to a full sheet)
-function mLayout(panels){
-  const tiers = [];
-  for(let i = 0; i < panels.length; ){
-    const s = panels[i].size, cfg = TIER[s] || TIER.wide, row = [panels[i++]];
-    while(row.length < cfg.n && panels[i] && panels[i].size === s) row.push(panels[i++]);
-    tiers.push({h: cfg.h, n: cfg.n, row});
-  }
-  const pages = [];
-  let cur = [], h = 0;
-  for(const t of tiers){
-    if(cur.length && h + t.h + GUT > SHEET_H){ pages.push(cur); cur = []; h = 0; }
-    cur.push(t); h += t.h + (cur.length > 1 ? GUT : 0);
-  }
-  if(cur.length) pages.push(cur);
-  return pages;
-}
-
-let KM_PLATES = '';
-function vManga(){
-  const M = window.KINMUKU_MANGA;
-  if(!M) return `<h1 class="title">${biTitle('漫畫','Manga')}</h1>
-    <div class="sub" style="color:var(--red-bright)">manga_data.js failed to load — run <code>node render-script.mjs ep01</code> in 13_漫畫_Manga.</div>`;
-  KM_PLATES = M.plates;
-  const pending = M.panels.filter(mPending).length;
-  const notes = (M.episode.clip_notes||[]).map(n=>`<li style="margin-bottom:5px">${esc(n)}</li>`).join('');
-
-  const sheets = mLayout(M.panels).map((pg, n) => {
-    // a manga page is a fixed sheet, so stretch the tiers to fill it rather than
-    // leaving a ragged bottom. Capped so a near-empty last page doesn't grotesque out.
-    const used = pg.reduce((a,t) => a + t.h, 0) + GUT*(pg.length-1);
-    const k = Math.min(SHEET_H / used, 1.3);
-    const rows = pg.map((t, r) => {
-      // A lone inset used to stretch across the whole sheet: 736x218 is a 3.4:1 slot,
-      // and object-fit:cover on a 16:9 plate then ate 60% of the height — an ECU on a
-      // face rendered as a shoulder. Hold a solo panel near its plate's aspect and let
-      // the rest of the row be gutter, alternating sides so it reads as a beat.
-      const solo = t.row.length === 1 && t.n > 1;
-      const box = solo ? `width:${Math.min(SHEET_W, Math.round(t.h*k*1.72))}px;${r%2 ? 'margin-left:auto' : ''};` : '';
-      return `<div style="display:flex;gap:${GUT}px;margin-bottom:${GUT}px;${box}">${t.row.map(p => mPanel(p, Math.round(t.h*k))).join('')}</div>`;
-    }).join('');
-    return `<div class="mangaPage" style="width:${PAGE_W}px;background:#fff;padding:${PAD}px;margin:0 auto 26px;box-shadow:0 6px 26px rgba(0,0,0,.55)">${rows}
-      <div style="font-family:${LETTER};font-size:11px;color:#000;text-align:${n%2?'right':'left'};padding-top:2px">${n+1}</div></div>`;
-  }).join('');
-
-  return `<h1 class="title">${biTitle('漫畫','Manga')}</h1>
-    ${fullMangaBanner()}
-    <div class="sub">${esc(M.episode.title_en)} — ${M.panels.length} panels, ${M.panels.length-pending} inked from the v3 clips, ${pending} still waiting on art. Text is live HTML over the plate, so the script stays editable — edit <code>13_漫畫_Manga/ep01/panels.json.bak</code> (the source — <code>panels.json</code> is generated and gets overwritten), then re-run <code>cut-panels.mjs</code> and <code>render-script.mjs</code>.</div>
-    ${notes ? `<details style="max-width:${PAGE_W}px;margin:16px auto 0;border:1px solid var(--line);background:var(--panel);padding:11px 15px">
-      <summary style="cursor:pointer;font-size:11px;letter-spacing:.13em;color:var(--gold-dim)">OPEN CANON QUESTIONS</summary>
-      <ul style="margin:9px 0 2px;padding-left:17px;font-size:11.5px;color:var(--muted);line-height:1.6">${notes}</ul></details>` : ''}
-    <div id="mangaStrip" style="margin:20px auto 0">${sheets}</div>
-    <div style="height:44px"></div>`;
-}
-
 /* ---------------- ROUTER ---------------- */
 function render(){
+  if(/^#manga(\/|$)/.test(location.hash)){ location.replace('./manga.html'); return; }
   const h = location.hash || '#hub';
   const [base, arg] = h.replace('#','').split('/');
   const view = document.getElementById('view');
@@ -959,7 +849,6 @@ function render(){
   else if(base==='glossary'){ html=vGlossary(); crumbCn='詞彙'; crumbEn='Glossary'; }
   else if(base==='demo'){ html=vDemo(); crumbCn='示範'; crumbEn='Demo'; }
   else if(base==='gallery'){ html=vGallery(); crumbCn='畫集'; crumbEn='Art'; }
-  else if(base==='manga'){ html=vManga(); crumbCn='漫畫'; crumbEn='Manga'; }
   else html=vHub();
 
   // svg marker defs (once)
@@ -998,13 +887,13 @@ function wireFilters(){
 function go(hash){ if(location.hash===hash) render(); else location.hash=hash; }
 
 // build nav
-document.getElementById('nav').innerHTML = NAV.map(n=>`
+document.getElementById('nav').innerHTML = NAV.map(n=> n.href ? `
+  <a class="navitem" data-base="manga" href="${n.href}" title="${n.cn} ${n.en} (Ch 01–14)" style="text-decoration:none">
+    <span class="ico">${n.ico}</span><span class="label-txt cn">${n.cn}</span><span class="en">${n.en}</span>
+  </a>` : `
   <div class="navitem" data-base="${n.hash.replace('#','')}" onclick="go('${n.hash}')">
     <span class="ico">${n.ico}</span><span class="label-txt cn">${n.cn}</span><span class="en">${n.en}</span>
-  </div>`).join('') + `
-  <a class="navitem" href="./manga.html" title="漫畫 Full Manga (Ch 01–14)">
-    <span class="ico">冊</span><span class="label-txt cn">全篇</span><span class="en">01–14</span>
-  </a>`;
+  </div>`).join('');
 
 // lang toggle
 function setMode(m){ MODE=m; localStorage.setItem('kinmuku_mode',m);
