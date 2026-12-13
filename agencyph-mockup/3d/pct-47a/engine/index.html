@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- listing-3d viewer: ?plan=<id> loads ../plans/<id>/plan.json. Views: plan (section at 1.3 m), 3D, walk. Debug API: window.__l3d -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing 3D</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body data-view="plan">
+<canvas id="gl"></canvas>
+<div id="pins"></div>
+<header id="top">
+  <div id="listing"><b id="l-name">Loading…</b><span id="l-facts"></span></div>
+  <nav id="views"><button data-v="plan">PLAN</button><button data-v="orbit">3D</button><button data-v="walk" class="walk">WALK INSIDE</button></nav>
+</header>
+<aside id="side">
+  <div id="storeys"></div>
+  <ol id="roomlist"></ol>
+  <p id="l-notes"></p>
+</aside>
+<div id="walkbar"><span>W A S D / arrows to move · drag to look · click the floor to walk there</span><button id="exit">EXIT WALK</button></div>
+<div id="loading">Building…</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
