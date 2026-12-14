@@ -29,7 +29,7 @@ const MEDIA = {
   LEGACY_2: "ITcVSxSKvVA",
   CTA_BG: "q_58rOdi5hk",
   MUSIC_PLAYLIST: "PLpIvQM74C6trizIZ0DSxYImb9JC9CNPOk",
-  LOGO: "https://ce6vsiuf1fnatbbk.public.blob.vercel-storage.com/next%20fram%20logo.png"
+  LOGO: "https://next-frame.agency/assets/nextframe-logo.png"
 };
 
 const works = [
