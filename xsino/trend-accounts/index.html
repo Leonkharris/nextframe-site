@@ -2602,7 +2602,7 @@ button.vth:hover .vgo,button.vth:focus-visible .vgo{background:var(--c);color:#0
   const close = () => { v.pause(); v.removeAttribute('src'); v.load(); if (d.open) d.close(); };
   d.querySelector('.vx').addEventListener('click', close);
   d.addEventListener('click', e => { if (e.target === d) close(); });
-  d.addEventListener('close', () => { v.pause(); });
+  d.addEventListener('close', () => { if (!d.open) v.pause(); });
   // the popup takes the video's own shape, so a tall ad is never boxed in black
   v.addEventListener('loadedmetadata', () => { if (v.videoWidth) v.style.setProperty('--ar', v.videoWidth / v.videoHeight); fit(); });
   v.addEventListener('ended', () => { if (at + 1 < items.length) go(at + 1); });
