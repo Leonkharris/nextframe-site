@@ -93,6 +93,14 @@ function plaster(seed, tile) {
 function pile(seed, tile) {
   return texture(256, tile, (ctx, n) => { const r = rng(seed), a = noise(n, 7, r); pixels(ctx, n, (x, y) => 0.86 + (a(x, y) - 0.5) * 0.14 + (r() - 0.5) * 0.16); });
 }
+// leather: pebbled grain
+function leather(seed, tile) {
+  return texture(256, tile, (ctx, n) => {
+    const r = rng(seed), a = noise(n, 11, r), b = noise(n, 29, r);
+    pixels(ctx, n, (x, y) => 0.88 + (a(x, y) - 0.5) * 0.12 + (b(x, y) - 0.5) * 0.08);
+    for (let i = 0; i < 420; i++) { const x = r() * n, y = r() * n, w = 0.6 + r() * 1.6; ctx.fillStyle = `rgba(40,24,16,${0.05 + r() * 0.1})`; wrapped(ctx, n, () => { ctx.beginPath(); ctx.ellipse(x, y, w, w * 0.7, r() * 3, 0, 7); ctx.fill(); }); }
+  });
+}
 
 let TEX = null;
 export function textures() {
@@ -100,7 +108,7 @@ export function textures() {
     planks: wood(11, 4.4, 8, 2.0), oak: wood(12, 1.1), walnut: wood(13, 0.9),
     linen: fabric(21, 0.22), boucle: fabric(22, 0.3),
     marble: stone(31, 2.2), dark: stone(32, 1.8, 10), tiles: stone(33, 2.4, 4, 2), travertine: travertine(34, 1.6),
-    plaster: plaster(41, 2.6), rugA: pile(51, 0.5), rugB: pile(52, 0.5),
+    plaster: plaster(41, 2.6), rugA: pile(51, 0.5), rugB: pile(52, 0.5), leather: leather(61, 0.28),
   });
 }
 
@@ -109,8 +117,8 @@ let ENV = null;
 export function interiorEnv(renderer) {
   if (ENV) return ENV;
   const s = new THREE.Scene(), m = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.BackSide });
-  s.add(new THREE.Mesh(new THREE.BoxGeometry(10, 4, 10), [m(0.05, 0.08, 0.17), m(0.5, 0.38, 0.27), m(1.25, 0.92, 0.6), m(0.4, 0.29, 0.19), m(0.05, 0.08, 0.17), m(0.5, 0.38, 0.27)]));
-  const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 5, 2.8) });
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(10, 4, 10), [m(0.04, 0.07, 0.16), m(0.62, 0.42, 0.28), m(1.45, 1.05, 0.68), m(0.46, 0.32, 0.2), m(0.05, 0.08, 0.18), m(0.58, 0.4, 0.28)]));
+  const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(8.2, 5.6, 3.1) });
   for (const [x, y, z, w] of [[-2.5, 1.9, -2.5, 0.5], [2.8, 1.9, 1.5, 0.5], [0, 1.95, 3.2, 0.9], [-3.5, 0.2, 3, 0.35], [3.6, 0, -3.2, 0.35]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, w), lamp); b.position.set(x, y, z); s.add(b); }
   const p = new THREE.PMREMGenerator(renderer); ENV = p.fromScene(s, 0.03).texture; p.dispose();
   return ENV;

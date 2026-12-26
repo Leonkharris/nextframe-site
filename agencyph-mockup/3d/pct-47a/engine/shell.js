@@ -32,10 +32,10 @@ export function makeMats(renderer) {
   return {
     vc: std({ map: T.plaster, bumpMap: T.plaster, bumpScale: 0.4 }), ext: std({ map: T.plaster, bumpMap: T.plaster, bumpScale: 1.6, roughness: 0.95 }),
     wood: floorMat(T.planks, 0.36, 0.35), tile: floorMat(T.tiles, 0.22, 0), out: floorMat(T.tiles, 0.6, 0.3), conc: floorMat(T.plaster, 0.8, 0.5),
-    slab: std({}), skirt: std({ roughness: 0.45 }), trim: std({ roughness: 0.45 }), door: std({ map: T.oak, roughness: 0.5 }), frame: std({ roughness: 0.4, metalness: 0.5 }),
-    glass: new THREE.MeshStandardMaterial({ color: 0x1b2630, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide, envMap: env, envMapIntensity: 1 }),
+    slab: std({}), skirt: std({ roughness: 0.38 }), trim: std({ roughness: 0.38 }), door: std({ map: T.oak, roughness: 0.42, envMap: env, envMapIntensity: 0.45 }), frame: std({ roughness: 0.28, metalness: 0.72, envMap: env, envMapIntensity: 1.1 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0x8aa0ad, roughness: 0.04, metalness: 0.08, transmission: 0.72, thickness: 0.02, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, envMap: env, envMapIntensity: 1.35, reflectivity: 0.9 }),
     frost: new THREE.MeshStandardMaterial({ color: 0xdde4e8, roughness: 0.6, transparent: true, opacity: 0.8, side: THREE.DoubleSide }),
-    ceil: std({ roughness: 0.95 }), emit: new THREE.MeshBasicMaterial({ vertexColors: true }),
+    ceil: std({ roughness: 0.92 }), emit: new THREE.MeshBasicMaterial({ vertexColors: true }),
     cap: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
   };
 }

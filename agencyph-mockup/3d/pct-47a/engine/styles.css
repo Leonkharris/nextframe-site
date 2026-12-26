@@ -1,31 +1,178 @@
-/* listing-3d viewer: neutral chrome over a full-screen canvas */
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2230; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2efe9; }
+/* listing-3d viewer: luxury HUD over a full-screen canvas */
+:root {
+  --ink: #f4efe6;
+  --muted: rgba(244, 239, 230, 0.68);
+  --glass: rgba(10, 11, 14, 0.62);
+  --line: rgba(244, 239, 230, 0.16);
+  --crimson: #e30613;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  background: #0b0c10; color: var(--ink);
+  font: 13px/1.4 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-button { font: inherit; color: inherit; background: rgba(20, 22, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 4px; padding: 6px 12px; cursor: pointer; letter-spacing: 0.06em; }
-button:hover { border-color: rgba(255, 255, 255, 0.5); }
-button.on { background: #f2efe9; color: #15171c; }
-#top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; background: linear-gradient(rgba(12, 14, 18, 0.7), rgba(12, 14, 18, 0)); pointer-events: none; }
+#vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(6, 7, 10, 0.38) 100%);
+}
+button {
+  font: inherit; color: inherit; background: var(--glass); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; letter-spacing: 0.04em;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+button:hover { border-color: rgba(244, 239, 230, 0.45); }
+button.on { background: var(--ink); color: #14151a; border-color: var(--ink); }
+
+#top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 4;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: calc(12px + var(--safe-t)) calc(14px + var(--safe-r)) 18px calc(14px + var(--safe-l));
+  background: linear-gradient(rgba(8, 9, 12, 0.72), rgba(8, 9, 12, 0));
+  pointer-events: none;
+}
 #top > * { pointer-events: auto; }
-#listing b { font-size: 16px; font-weight: 600; margin-right: 12px; }
-#l-facts { opacity: 0.8; }
-#views { display: flex; gap: 6px; }
-#views .walk { border-color: rgba(255, 255, 255, 0.45); }
-#side { position: fixed; top: 64px; left: 16px; width: 220px; max-height: calc(100% - 90px); overflow: auto; background: rgba(14, 16, 21, 0.66); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 10px; }
+#listing { min-width: 0; }
+#listing .brand {
+  display: block; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2px;
+}
+#listing b {
+  display: block; font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.15;
+  max-width: min(52vw, 420px);
+}
+#l-facts { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+#views { display: flex; gap: 6px; flex-shrink: 0; }
+#views button { padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+#side {
+  position: fixed; top: calc(78px + var(--safe-t)); left: calc(14px + var(--safe-l)); z-index: 3;
+  width: 220px; max-height: calc(100% - 120px); overflow: auto;
+  background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
 #storeys { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 #storeys:empty { display: none; }
 #roomlist { list-style: none; margin: 0; padding: 0; }
-#roomlist li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 6px; border-radius: 3px; cursor: pointer; }
+#roomlist li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
 #roomlist li:hover, #roomlist li.sel { background: rgba(255, 255, 255, 0.1); }
 #roomlist li span { opacity: 0.6; white-space: nowrap; }
 #l-notes { font-size: 11px; opacity: 0.6; margin: 8px 0 0; }
 #l-notes:empty { display: none; }
-#pins { position: fixed; inset: 0; pointer-events: none; }
-.pin { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; font-size: 11px; white-space: nowrap; background: rgba(14, 16, 21, 0.78); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; pointer-events: auto; cursor: pointer; }
-.pin.sel { background: #f2efe9; color: #15171c; }
-#walkbar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: none; gap: 12px; align-items: center; background: rgba(14, 16, 21, 0.72); padding: 8px 12px; border-radius: 6px; }
-body[data-view="walk"] #walkbar { display: flex; }
-body[data-view="walk"] #side, body[data-view="walk"] #pins { display: none; }
-#loading { position: fixed; inset: 0; display: grid; place-items: center; background: #1d2230; font-size: 15px; letter-spacing: 0.1em; }
+
+#pins { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+.pin {
+  position: absolute; transform: translate(-50%, -50%); padding: 3px 8px; font-size: 11px; white-space: nowrap;
+  background: var(--glass); border: 1px solid var(--line); border-radius: 999px; pointer-events: auto; cursor: pointer;
+}
+.pin.sel { background: var(--ink); color: #15171c; }
+
+#rooms {
+  position: fixed; left: 0; right: 0; z-index: 4;
+  bottom: calc(18px + var(--safe-b));
+  display: flex; gap: 6px; overflow-x: auto; padding: 0 calc(12px + var(--safe-r)) 0 calc(12px + var(--safe-l));
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
+}
+#rooms::-webkit-scrollbar { display: none; }
+#rooms button { flex: 0 0 auto; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+body[data-view="walk"] #rooms { bottom: calc(148px + var(--safe-b)); }
+body[data-view="walk"] #side { display: none; }
+
+#minimap-wrap {
+  position: fixed; right: calc(12px + var(--safe-r)); z-index: 4;
+  bottom: calc(18px + var(--safe-b));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+}
+body[data-view="walk"] #minimap-wrap { bottom: calc(118px + var(--safe-b)); }
+#minimap {
+  width: 132px; height: 132px; border-radius: 16px; border: 1px solid var(--line);
+  background: rgba(10, 11, 14, 0.7); backdrop-filter: blur(16px);
+}
+#minimap-toggle { display: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+#walk-ui { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#walk-ui[hidden], #rooms[hidden], #minimap-wrap[hidden], #hint[hidden] { display: none !important; }
+#stick {
+  pointer-events: auto; position: absolute;
+  left: calc(18px + var(--safe-l)); bottom: calc(22px + var(--safe-b));
+  width: 112px; height: 112px; border-radius: 50%;
+  background: rgba(10, 11, 14, 0.45); border: 1px solid var(--line);
+  backdrop-filter: blur(14px); touch-action: none;
+}
+#knob {
+  position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-radius: 50%; background: rgba(244, 239, 230, 0.88); box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+#walk-actions {
+  pointer-events: auto; position: absolute;
+  right: calc(14px + var(--safe-r)); bottom: calc(22px + var(--safe-b));
+  display: flex; gap: 8px;
+}
+#walk-actions button { min-height: 42px; }
+
+#hint {
+  position: fixed; left: 50%; top: calc(132px + var(--safe-t)); bottom: auto; transform: translateX(-50%);
+  z-index: 6; max-width: min(420px, calc(100% - 32px));
+  background: var(--glass); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 14px; text-align: center; color: var(--muted); font-size: 12px;
+  backdrop-filter: blur(16px); transition: opacity 0.45s ease;
+}
+#hint.fade { opacity: 0; pointer-events: none; }
+#hint p { margin: 0; }
+.hint-touch { display: none; }
+
+#loading {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; gap: 10px;
+  background: #0b0c10; text-align: center; padding: 24px;
+}
 #loading.done { display: none; }
-body[data-bare] #top, body[data-bare] #side, body[data-bare] #pins, body[data-bare] #walkbar { display: none !important; }
+.load-mark { letter-spacing: 0.28em; font-size: 11px; color: var(--muted); }
+.load-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; }
+.load-sub { color: var(--muted); font-size: 12px; }
+.load-bar { width: min(240px, 70vw); height: 2px; background: rgba(255,255,255,0.12); margin: 8px auto 0; overflow: hidden; }
+.load-bar i { display: block; height: 100%; width: 18%; background: var(--ink); transition: width 0.35s ease; }
+
+body[data-bare] #top, body[data-bare] #side, body[data-bare] #pins, body[data-bare] #rooms,
+body[data-bare] #minimap-wrap, body[data-bare] #walk-ui, body[data-bare] #hint, body[data-bare] #vignette { display: none !important; }
+
+@media (max-width: 980px), (pointer: coarse) {
+  #side { display: none; }
+  #top { flex-direction: column; align-items: stretch; gap: 8px; }
+  #views { justify-content: flex-start; }
+  #listing b { font-size: 20px; max-width: 100%; }
+  #l-facts { max-width: 100%; }
+  #views button { padding: 8px 10px; }
+  #minimap { width: 108px; height: 108px; }
+  .hint-desk { display: none; }
+  .hint-touch { display: block; }
+  body[data-view="plan"] #pins { display: none; }
+  #rooms { padding-right: 128px; }
+}
+@media (min-width: 821px) {
+  #stick { display: none; }
+  body[data-view="walk"] #rooms { bottom: calc(22px + var(--safe-b)); padding-right: 300px; }
+  body[data-view="walk"] #minimap-wrap { bottom: calc(78px + var(--safe-b)); }
+  body[data-view="walk"] #walk-actions { bottom: calc(78px + var(--safe-b)); }
+  body[data-view="walk"] #hint { top: calc(78px + var(--safe-t)); }
+}
+@media (pointer: coarse) {
+  #stick { display: block; }
+  .hint-desk { display: none; }
+  .hint-touch { display: block; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #top { flex-direction: row; align-items: flex-start; }
+  #listing b { font-size: 16px; max-width: 46vw; }
+  #stick { width: 92px; height: 92px; }
+  #minimap { width: 88px; height: 88px; }
+  body[data-view="walk"] #rooms { bottom: calc(108px + var(--safe-b)); }
+  #minimap-wrap { bottom: calc(108px + var(--safe-b)); }
+  #hint { top: calc(88px + var(--safe-t)); }
+}
