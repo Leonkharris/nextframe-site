@@ -1,0 +1,2261 @@
+{
+ "version": 3,
+ "env": {
+  "file": "env_great.hdr",
+  "centre": [
+   3.5,
+   1.75,
+   4.0
+  ],
+  "size": 2048,
+  "note": "equirect, scene-linear radiance; u=0.5 looks along +x, u grows towards +z (three.js EquirectangularReflectionMapping)"
+ },
+ "shell": {
+  "ground_emit": {
+   "storey": "ground",
+   "lightmap": "lm_ground_emit.png",
+   "size": 2048,
+   "k": 0.03559756755828857,
+   "L": 8.64745842645492,
+   "vmax": 14.23902702331543,
+   "cm_per_texel": 1.21,
+   "kind": "emit",
+   "interior_fraction": 0.808,
+   "smoothed": true
+  },
+  "ground_floor": {
+   "storey": "ground",
+   "lightmap": "lm_ground_floor.png",
+   "size": 2048,
+   "k": 0.005528911352157593,
+   "L": 8.64745842645492,
+   "vmax": 2.211564540863037,
+   "cm_per_texel": 1.28,
+   "kind": "floor",
+   "interior_fraction": 0.848,
+   "material": "shell_stone",
+   "materials": [
+    "shell_stone",
+    "shell_concrete"
+   ],
+   "smoothed": true
+  },
+  "ground_vc": {
+   "storey": "ground",
+   "lightmap": "lm_ground_vc.png",
+   "size": 2048,
+   "k": 0.09971358299255371,
+   "L": 8.64745842645492,
+   "vmax": 39.885433197021484,
+   "cm_per_texel": 2.59,
+   "kind": "vc",
+   "interior_fraction": 0.42,
+   "material": "shell_plaster_vc",
+   "materials": [
+    "shell_plaster_vc",
+    "shell_plaster_in"
+   ],
+   "smoothed": true
+  },
+  "ground_wood": {
+   "storey": "ground",
+   "lightmap": "lm_ground_wood.png",
+   "size": 1024,
+   "k": 0.006081587672233582,
+   "L": 8.64745842645492,
+   "vmax": 2.4326350688934326,
+   "cm_per_texel": 1.72,
+   "kind": "wood",
+   "interior_fraction": 1.0,
+   "material": "shell_oak_floor",
+   "materials": [
+    "shell_oak_floor"
+   ],
+   "smoothed": true
+  },
+  "first_emit": {
+   "storey": "first",
+   "lightmap": "lm_first_emit.png",
+   "size": 2048,
+   "k": 0.04014247417449951,
+   "L": 8.64745842645492,
+   "vmax": 16.056989669799805,
+   "cm_per_texel": 1.18,
+   "kind": "emit",
+   "interior_fraction": 0.763,
+   "smoothed": true
+  },
+  "first_floor": {
+   "storey": "first",
+   "lightmap": "lm_first_floor.png",
+   "size": 2048,
+   "k": 0.003206576406955719,
+   "L": 8.64745842645492,
+   "vmax": 1.2826305627822876,
+   "cm_per_texel": 1.25,
+   "kind": "floor",
+   "interior_fraction": 0.748,
+   "material": "shell_stone",
+   "materials": [
+    "shell_stone",
+    "shell_stone_spa"
+   ],
+   "smoothed": true
+  },
+  "first_vc": {
+   "storey": "first",
+   "lightmap": "lm_first_vc.png",
+   "size": 2048,
+   "k": 0.035152769088745116,
+   "L": 8.64745842645492,
+   "vmax": 14.061107635498047,
+   "cm_per_texel": 2.95,
+   "kind": "vc",
+   "interior_fraction": 0.367,
+   "material": "shell_plaster_vc",
+   "materials": [
+    "shell_plaster_vc",
+    "shell_plaster_in"
+   ],
+   "smoothed": true
+  },
+  "first_wood": {
+   "storey": "first",
+   "lightmap": "lm_first_wood.png",
+   "size": 1024,
+   "k": 0.006969907283782959,
+   "L": 8.64745842645492,
+   "vmax": 2.7879629135131836,
+   "cm_per_texel": 1.72,
+   "kind": "wood",
+   "interior_fraction": 1.0,
+   "material": "shell_oak_floor",
+   "materials": [
+    "shell_oak_floor"
+   ],
+   "smoothed": true
+  },
+  "roof_emit": {
+   "storey": "roof",
+   "lightmap": "lm_roof_emit.png",
+   "size": 1024,
+   "k": 0.03336301565170288,
+   "L": 8.64745842645492,
+   "vmax": 13.345206260681152,
+   "cm_per_texel": 0.95,
+   "kind": "emit",
+   "interior_fraction": 0.981,
+   "smoothed": true
+  },
+  "roof_vc": {
+   "storey": "roof",
+   "lightmap": "lm_roof_vc.png",
+   "size": 2048,
+   "k": 0.02496594429016113,
+   "L": 8.64745842645492,
+   "vmax": 9.986377716064453,
+   "cm_per_texel": 2.51,
+   "kind": "vc",
+   "interior_fraction": 0.527,
+   "material": "shell_plaster_vc",
+   "materials": [
+    "shell_plaster_vc",
+    "shell_terrace"
+   ],
+   "smoothed": true
+  },
+  "roof_wood": {
+   "storey": "roof",
+   "lightmap": "lm_roof_wood.png",
+   "size": 512,
+   "k": 0.016283406019210814,
+   "L": 8.64745842645492,
+   "vmax": 6.513362407684326,
+   "cm_per_texel": 1.93,
+   "kind": "wood",
+   "interior_fraction": 1.0,
+   "material": "shell_deck",
+   "materials": [
+    "shell_deck"
+   ],
+   "smoothed": true
+  }
+ },
+ "furniture": {
+  "great": {
+   "storey": "ground",
+   "file": "furniture_great.glb",
+   "lightmap": "lm_furn_great.png",
+   "size": 2048,
+   "k": 0.049981389045715335,
+   "L": 8.64745842645492,
+   "vmax": 19.992555618286133,
+   "cm_per_texel": 1.13,
+   "mesh": "great_furniture",
+   "glow": [
+    {
+     "mesh": "great_glow_f_crystal",
+     "mat": "f_crystal"
+    },
+    {
+     "mesh": "great_glow_f_shade",
+     "mat": "f_shade"
+    }
+   ],
+   "triangles": 99965,
+   "materials": [
+    "f_fabric",
+    "f_seat",
+    "f_brass",
+    "f_black",
+    "f_canvas",
+    "ceramic_vase_01",
+    "ceramic_vase_02",
+    "ceramic_vase_04",
+    "f_book_d",
+    "f_book_a",
+    "f_book_b",
+    "f_book_c",
+    "f_ceramic",
+    "f_leaf",
+    "f_tv_bezel",
+    "f_tv_screen",
+    "f_walnut",
+    "modern_arm_chair_01_legs",
+    "modern_arm_chair_01_pillow",
+    "modern_coffee_table_01",
+    "modern_wooden_cabinet",
+    "potted_plant_01_leaves",
+    "potted_plant_01_pot",
+    "potted_plant_02_pot",
+    "potted_plant_02_leaves",
+    "f_rug_light",
+    "f_rug_dark",
+    "f_pillow",
+    "f_oak",
+    "f_pot"
+   ],
+   "smoothed": true
+  },
+  "primary": {
+   "storey": "first",
+   "file": "furniture_primary.glb",
+   "lightmap": "lm_furn_primary.png",
+   "size": 2048,
+   "k": 0.07424151420593261,
+   "L": 8.64745842645492,
+   "vmax": 29.696605682373047,
+   "cm_per_texel": 1.03,
+   "mesh": "primary_furniture",
+   "glow": [
+    {
+     "mesh": "primary_glow_f_crystal",
+     "mat": "f_crystal"
+    },
+    {
+     "mesh": "primary_glow_f_shade_soft",
+     "mat": "f_shade_soft"
+    }
+   ],
+   "triangles": 50235,
+   "materials": [
+    "f_fabric",
+    "f_boucle_primary",
+    "f_brass",
+    "f_throw",
+    "f_walnut_dark",
+    "f_black",
+    "brass_vase_02",
+    "f_canvas",
+    "ceramic_vase_02.001",
+    "f_book_d",
+    "f_book6",
+    "f_ceramic",
+    "f_duvet",
+    "f_walnut",
+    "f_oak",
+    "f_duvet_primary",
+    "f_lining_primary",
+    "f_lumbar_primary",
+    "f_sheet",
+    "modern_coffee_table_01",
+    "f_bthrow_primary",
+    "f_headboard",
+    "f_pillow_primary",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001",
+    "potted_plant_02_pot.001",
+    "potted_plant_02_leaves.001",
+    "f_rug_cream",
+    "f_seat",
+    "f_pillow"
+   ],
+   "smoothed": true
+  },
+  "rooftop": {
+   "storey": "roof",
+   "file": "furniture_rooftop.glb",
+   "lightmap": "lm_furn_rooftop.png",
+   "size": 512,
+   "k": 0.023604283332824706,
+   "L": 8.64745842645492,
+   "vmax": 9.441713333129883,
+   "cm_per_texel": 2.2,
+   "mesh": "rooftop_furniture",
+   "glow": [
+    {
+     "mesh": "rooftop_glow_f_glow",
+     "mat": "f_glow"
+    }
+   ],
+   "triangles": 19996,
+   "materials": [
+    "f_powder_black",
+    "f_outdoor_cushion",
+    "f_oak",
+    "potted_plant_04"
+   ],
+   "smoothed": true
+  },
+  "kitchen": {
+   "storey": "ground",
+   "file": "furniture_kitchen.glb",
+   "lightmap": "lm_furn_kitchen.png",
+   "size": 1024,
+   "k": 0.01717660665512085,
+   "L": 8.64745842645492,
+   "vmax": 6.87064266204834,
+   "cm_per_texel": 1.39,
+   "mesh": "kitchen_furniture",
+   "glow": [
+    {
+     "mesh": "kitchen_glow_f_glow",
+     "mat": "f_glow"
+    }
+   ],
+   "triangles": 21996,
+   "materials": [
+    "f_leather",
+    "f_seat",
+    "f_walnut_dark",
+    "f_stone_w",
+    "brass_vase_02",
+    "f_black",
+    "ceramic_vase_02.001",
+    "ceramic_vase_04.001",
+    "f_book7",
+    "f_book_d",
+    "f_book_b",
+    "f_ceramic",
+    "f_book_c",
+    "f_book5",
+    "f_oak",
+    "f_steel",
+    "f_dark_glass",
+    "f_walnut",
+    "f_brass",
+    "f_chrome"
+   ],
+   "smoothed": true
+  },
+  "gallery": {
+   "storey": "ground",
+   "file": "furniture_gallery.glb",
+   "lightmap": "lm_furn_gallery.png",
+   "size": 1024,
+   "k": 0.010634294748306274,
+   "L": 8.64745842645492,
+   "vmax": 4.25371789932251,
+   "cm_per_texel": 0.69,
+   "mesh": "gallery_furniture",
+   "glow": [],
+   "triangles": 21995,
+   "materials": [
+    "brass_vase_02",
+    "f_canvas",
+    "f_canvas_rust",
+    "ceramic_vase_01.001",
+    "f_black",
+    "f_stone_w",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001"
+   ],
+   "smoothed": true
+  },
+  "entrance": {
+   "storey": "ground",
+   "file": "furniture_entrance.glb",
+   "lightmap": "lm_furn_entrance.png",
+   "size": 1024,
+   "k": 0.0463213300704956,
+   "L": 8.64745842645492,
+   "vmax": 18.528532028198242,
+   "cm_per_texel": 0.59,
+   "mesh": "entrance_furniture",
+   "glow": [
+    {
+     "mesh": "entrance_glow_f_shade",
+     "mat": "f_shade"
+    },
+    {
+     "mesh": "entrance_glow_f_shade_soft",
+     "mat": "f_shade_soft"
+    }
+   ],
+   "triangles": 21993,
+   "materials": [
+    "f_brass",
+    "f_walnut_dark",
+    "f_black",
+    "f_canvas",
+    "ceramic_vase_01.001",
+    "f_book_d",
+    "f_book8",
+    "f_book6",
+    "f_ceramic",
+    "f_oak",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001"
+   ],
+   "smoothed": true
+  },
+  "bedroom2": {
+   "storey": "first",
+   "file": "furniture_bedroom2.glb",
+   "lightmap": "lm_furn_bedroom2.png",
+   "size": 1024,
+   "k": 0.02939541816711426,
+   "L": 8.64745842645492,
+   "vmax": 11.758167266845703,
+   "cm_per_texel": 1.59,
+   "mesh": "bedroom2_furniture",
+   "glow": [
+    {
+     "mesh": "bedroom2_glow_f_glow",
+     "mat": "f_glow"
+    },
+    {
+     "mesh": "bedroom2_glow_f_shade_soft",
+     "mat": "f_shade_soft"
+    }
+   ],
+   "triangles": 37027,
+   "materials": [
+    "f_boucle_bedroom2",
+    "f_walnut_dark",
+    "f_brass",
+    "f_blind",
+    "f_black",
+    "ceramic_vase_04.001",
+    "f_book_b",
+    "f_book8",
+    "f_book_d",
+    "f_ceramic",
+    "f_oak",
+    "f_duvet_bedroom2",
+    "f_lining_bedroom2",
+    "f_headboard",
+    "f_lumbar_bedroom2",
+    "f_sheet",
+    "modern_wooden_cabinet",
+    "f_pillow_bedroom2",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001",
+    "f_rug_cream",
+    "f_bthrow_bedroom2"
+   ],
+   "smoothed": true
+  },
+  "bedroom3": {
+   "storey": "first",
+   "file": "furniture_bedroom3.glb",
+   "lightmap": "lm_furn_bedroom3.png",
+   "size": 1024,
+   "k": 0.033161344528198244,
+   "L": 8.64745842645492,
+   "vmax": 13.264537811279297,
+   "cm_per_texel": 1.34,
+   "mesh": "bedroom3_furniture",
+   "glow": [
+    {
+     "mesh": "bedroom3_glow_f_glow",
+     "mat": "f_glow"
+    },
+    {
+     "mesh": "bedroom3_glow_f_shade_soft",
+     "mat": "f_shade_soft"
+    }
+   ],
+   "triangles": 36831,
+   "materials": [
+    "f_boucle_bedroom3",
+    "f_seat",
+    "f_walnut_dark",
+    "f_brass",
+    "f_blind",
+    "f_black",
+    "ceramic_vase_03",
+    "f_book5",
+    "f_book_a",
+    "f_oak",
+    "f_duvet_bedroom3",
+    "f_lining_bedroom3",
+    "f_headboard",
+    "f_steel",
+    "f_dark_glass",
+    "f_walnut",
+    "f_lumbar_bedroom3",
+    "f_sheet",
+    "f_book6",
+    "f_pillow_bedroom3",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001",
+    "f_rug_black",
+    "f_bthrow_bedroom3"
+   ],
+   "smoothed": true
+  },
+  "study": {
+   "storey": "first",
+   "file": "furniture_study.glb",
+   "lightmap": "lm_furn_study.png",
+   "size": 1024,
+   "k": 0.04440673828125,
+   "L": 8.64745842645492,
+   "vmax": 17.7626953125,
+   "cm_per_texel": 1.68,
+   "mesh": "study_furniture",
+   "glow": [
+    {
+     "mesh": "study_glow_f_shade_soft",
+     "mat": "f_shade_soft"
+    },
+    {
+     "mesh": "study_glow_f_glow",
+     "mat": "f_glow"
+    }
+   ],
+   "triangles": 27994,
+   "materials": [
+    "f_black",
+    "f_boucle_study",
+    "f_leather",
+    "f_walnut_dark",
+    "f_brass",
+    "f_book_d",
+    "f_book_c",
+    "f_book_a",
+    "f_book_b",
+    "f_book6",
+    "f_book5",
+    "f_book8",
+    "f_book7",
+    "ceramic_vase_01.001",
+    "f_ceramic",
+    "f_steel",
+    "f_dark_glass",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001",
+    "f_rug_charcoal2"
+   ],
+   "smoothed": true
+  },
+  "spa": {
+   "storey": "first",
+   "file": "furniture_spa.glb",
+   "lightmap": "lm_furn_spa.png",
+   "size": 1024,
+   "k": 0.014160033464431763,
+   "L": 8.64745842645492,
+   "vmax": 5.664013385772705,
+   "cm_per_texel": 1.62,
+   "mesh": "spa_furniture",
+   "glow": [
+    {
+     "mesh": "spa_glow_f_crystal",
+     "mat": "f_crystal"
+    },
+    {
+     "mesh": "spa_glow_f_glow_halo",
+     "mat": "f_glow_halo"
+    }
+   ],
+   "triangles": 31979,
+   "materials": [
+    "f_brass",
+    "f_ceramic_white",
+    "brass_vase_02",
+    "f_walnut_dark",
+    "ceramic_vase_01.001",
+    "f_ceramic",
+    "f_towel",
+    "f_oak",
+    "f_mirror_dim",
+    "f_black",
+    "potted_plant_01_leaves.001",
+    "potted_plant_01_pot.001",
+    "f_travertine",
+    "f_chrome",
+    "f_stone_w"
+   ],
+   "smoothed": true
+  }
+ },
+ "materials": {
+  "shell_stone": {
+   "color": "tex/marble_01_Diffuse_1k_s20.jpg",
+   "normal": "tex/marble_01_nor_gl_1k.jpg",
+   "rough_map": "tex/marble_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.5,
+    0.53,
+    0.58
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 0.4166666567325592,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_concrete": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.1125,
+    0.1095,
+    0.105
+   ],
+   "rough": 0.32,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "shell_plaster_vc": {
+   "color": "tex/plastered_wall_Diffuse_1k_c30.jpg",
+   "normal": "tex/plastered_wall_nor_gl_1k.jpg",
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.93,
+    0.89,
+    0.83
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "nscale": 0.4,
+   "tile": 0.5,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_plaster_in": {
+   "color": "tex/plastered_wall_Diffuse_1k_c35.jpg",
+   "normal": "tex/plastered_wall_nor_gl_1k.jpg",
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.46,
+    0.4,
+    0.33
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "nscale": 0.4,
+   "tile": 0.5,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_oak_floor": {
+   "color": "tex/oak_wood_planks_Diffuse_2k.jpg",
+   "normal": "tex/oak_wood_planks_nor_gl_2k.jpg",
+   "rough_map": "tex/oak_wood_planks_Rough_2k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.62,
+    0.74,
+    0.92
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.8,
+   "tile": 0.4545454680919647,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_stone_spa": {
+   "color": "tex/marble_01_Diffuse_1k_s20.jpg",
+   "normal": "tex/marble_01_nor_gl_1k.jpg",
+   "rough_map": "tex/marble_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3,
+    0.32,
+    0.36
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 0.4166666567325592,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_terrace": {
+   "color": "tex/marble_01_Diffuse_1k_s20.jpg",
+   "normal": "tex/marble_01_nor_gl_1k.jpg",
+   "rough_map": "tex/marble_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.46,
+    0.43,
+    0.4
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 0.8333333134651184,
+   "proj": "world",
+   "alpha": false
+  },
+  "shell_deck": {
+   "color": "tex/oak_wood_planks_Diffuse_2k.jpg",
+   "normal": "tex/oak_wood_planks_nor_gl_2k.jpg",
+   "rough_map": "tex/oak_wood_planks_Rough_2k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.5,
+    0.56,
+    0.64
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.8,
+   "tile": 0.625,
+   "proj": "world",
+   "alpha": false
+  },
+  "f_fabric": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.09,
+    1.31,
+    1.51
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.5,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_seat": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.02,
+    1.24,
+    1.4
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.857142925262451,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_brass": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.72,
+    0.52,
+    0.24
+   ],
+   "rough": 0.25,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_black": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "rough": 0.4,
+   "metal": 0.7,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_canvas": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.12,
+    0.1,
+    0.09
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "ceramic_vase_01": {
+   "color": "tex/ceramic_vase_01_diff.jpg",
+   "normal": "tex/ceramic_vase_01_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_01_metal-ceramic_vase_01_rough.jpg",
+   "metal_map": "tex/ceramic_vase_01_metal-ceramic_vase_01_rough.jpg",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "ceramic_vase_02": {
+   "color": "tex/ceramic_vase_02_diff.jpg",
+   "normal": "tex/ceramic_vase_02_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_02_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "ceramic_vase_04": {
+   "color": "tex/ceramic_vase_04_diff.jpg",
+   "normal": "tex/ceramic_vase_04_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_04_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_book_d": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.8,
+    0.78,
+    0.72
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_book_a": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.12,
+    0.2,
+    0.28
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_book_b": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.62,
+    0.5,
+    0.36
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_book_c": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.55,
+    0.12,
+    0.09
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_ceramic": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.78,
+    0.76,
+    0.72
+   ],
+   "rough": 0.22,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_leaf": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.07,
+    0.18,
+    0.05
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_tv_bezel": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "rough": 0.3,
+   "metal": 0.3,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_tv_screen": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.004,
+    0.004,
+    0.006
+   ],
+   "rough": 0.05,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_walnut": {
+   "color": "tex/black_walnut_veneer_01_Diffuse_1k.jpg",
+   "normal": "tex/black_walnut_veneer_01_nor_gl_1k.jpg",
+   "rough_map": "tex/black_walnut_veneer_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.45,
+    0.33,
+    0.27
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 1.1111111640930176,
+   "proj": "object",
+   "alpha": false
+  },
+  "modern_arm_chair_01_legs": {
+   "color": "tex/modern_arm_chair_01_legs_diff.jpg",
+   "normal": "tex/modern_arm_chair_01_legs_nor_gl.jpg",
+   "rough_map": "tex/modern_arm_chair_01_legs_metal-modern_arm_chair_01_legs_rough.jpg",
+   "metal_map": "tex/modern_arm_chair_01_legs_metal-modern_arm_chair_01_legs_rough.jpg",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "modern_arm_chair_01_pillow": {
+   "color": "tex/modern_arm_chair_01_pillow_diff.jpg",
+   "normal": "tex/modern_arm_chair_01_pillow_nor_gl.jpg",
+   "rough_map": "tex/modern_arm_chair_01_pillow_metal-modern_arm_chair_01_pillow_rough.jpg",
+   "metal_map": "tex/modern_arm_chair_01_pillow_metal-modern_arm_chair_01_pillow_rough.jpg",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "modern_coffee_table_01": {
+   "color": "tex/modern_coffee_table_01_diff.jpg",
+   "normal": "tex/modern_coffee_table_01_nor_gl.jpg",
+   "rough_map": "tex/modern_coffee_table_01_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "modern_wooden_cabinet": {
+   "color": "tex/modern_wooden_cabinet_diff.jpg",
+   "normal": "tex/modern_wooden_cabinet_nor_gl.jpg",
+   "rough_map": "tex/modern_wooden_cabinet_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "potted_plant_01_leaves": {
+   "color": "tex/potted_plant_01_leaves_diff.png",
+   "normal": "tex/potted_plant_01_leaves_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_01_leaves_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": true
+  },
+  "potted_plant_01_pot": {
+   "color": "tex/potted_plant_01_pot_diff.jpg",
+   "normal": "tex/potted_plant_01_pot_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_01_pot_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "potted_plant_02_pot": {
+   "color": "tex/potted_plant_02_pot_diff.jpg",
+   "normal": "tex/potted_plant_02_pot_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_02_pot_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "potted_plant_02_leaves": {
+   "color": "tex/potted_plant_02_leaves_diff.png",
+   "normal": "tex/potted_plant_02_leaves_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_02_leaves_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": true
+  },
+  "f_rug_light": {
+   "color": "tex/hessian_380_Diffuse_1k.jpg",
+   "normal": "tex/hessian_380_nor_gl_1k.jpg",
+   "rough_map": "tex/hessian_380_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    1.17,
+    1.52,
+    2.13
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.2,
+   "tile": 2.0,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_rug_dark": {
+   "color": "tex/hessian_380_Diffuse_1k.jpg",
+   "normal": "tex/hessian_380_nor_gl_1k.jpg",
+   "rough_map": "tex/hessian_380_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.8,
+    1.02,
+    1.45
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.2,
+   "tile": 2.0,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_pillow": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    0.7,
+    0.72,
+    0.76
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 3.3333332538604736,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_oak": {
+   "color": "tex/oak_veneer_01_Diffuse_1k_f55.jpg",
+   "normal": "tex/oak_veneer_01_nor_gl_1k.jpg",
+   "rough_map": "tex/oak_veneer_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 1.0,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_pot": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.65,
+    0.62,
+    0.58
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_boucle_primary": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.6136,
+    0.6601,
+    0.6842
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.4,
+   "tile": 3.5714285373687744,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_throw": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    0.42,
+    0.48,
+    0.58
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 4.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_walnut_dark": {
+   "color": "tex/black_walnut_veneer_01_Diffuse_1k.jpg",
+   "normal": "tex/black_walnut_veneer_01_nor_gl_1k.jpg",
+   "rough_map": "tex/black_walnut_veneer_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3,
+    0.215,
+    0.17
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.3,
+   "tile": 1.1111111640930176,
+   "proj": "object",
+   "alpha": false
+  },
+  "brass_vase_02": {
+   "color": "tex/brass_vase_02_diff.jpg",
+   "normal": "tex/brass_vase_02_nor_gl.jpg",
+   "rough_map": "tex/brass_vase_02_arm.jpg",
+   "metal_map": "tex/brass_vase_02_arm.jpg",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "ceramic_vase_02.001": {
+   "color": "tex/ceramic_vase_02_diff.jpg",
+   "normal": "tex/ceramic_vase_02_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_02_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_book6": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.68,
+    0.64,
+    0.56
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_duvet": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    0.62,
+    0.72,
+    0.88
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.9,
+   "tile": 2.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_duvet_primary": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.6246,
+    0.9822,
+    0.5242
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lining_primary": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.2603,
+    1.4242,
+    0.7862
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lumbar_primary": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3314,
+    0.3224,
+    0.322
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.2,
+   "tile": 4.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_sheet": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.2603,
+    1.4733,
+    0.8518
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.8,
+   "tile": 2.5,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_bthrow_primary": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.4173,
+    0.3838,
+    0.322
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.3,
+   "tile": 3.3333332538604736,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_headboard": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    0.72,
+    0.8,
+    0.94
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.6,
+   "tile": 2.0,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_pillow_primary": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.119,
+    1.3506,
+    0.7535
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.857142925262451,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "potted_plant_01_leaves.001": {
+   "color": "tex/potted_plant_01_leaves_diff.png",
+   "normal": "tex/potted_plant_01_leaves_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_01_leaves_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": true
+  },
+  "potted_plant_01_pot.001": {
+   "color": "tex/potted_plant_01_pot_diff.jpg",
+   "normal": "tex/potted_plant_01_pot_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_01_pot_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "potted_plant_02_pot.001": {
+   "color": "tex/potted_plant_02_pot_diff.jpg",
+   "normal": "tex/potted_plant_02_pot_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_02_pot_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "potted_plant_02_leaves.001": {
+   "color": "tex/potted_plant_02_leaves_diff.png",
+   "normal": "tex/potted_plant_02_leaves_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_02_leaves_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": true
+  },
+  "f_rug_cream": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.6136,
+    0.6601,
+    0.6641
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.6,
+   "tile": 2.5,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_powder_black": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "rough": 0.55,
+   "metal": 0.4,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_outdoor_cushion": {
+   "color": "tex/terlenka_Diffuse_1k_1024.jpg",
+   "normal": "tex/terlenka_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/terlenka_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.1,
+    1.22,
+    1.4
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.6,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false
+  },
+  "potted_plant_04": {
+   "color": "tex/potted_plant_04_diff.jpg",
+   "normal": "tex/potted_plant_04_nor_gl.jpg",
+   "rough_map": "tex/potted_plant_04_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_leather": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.018,
+    0.017,
+    0.016
+   ],
+   "rough": 0.38,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_stone_w": {
+   "color": "tex/marble_01_Diffuse_1k.jpg",
+   "normal": "tex/marble_01_nor_gl_1k.jpg",
+   "rough_map": "tex/marble_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    1.25,
+    1.22,
+    1.15
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.15,
+   "tile": 0.7142857313156128,
+   "proj": "object",
+   "alpha": false
+  },
+  "ceramic_vase_04.001": {
+   "color": "tex/ceramic_vase_04_diff.jpg",
+   "normal": "tex/ceramic_vase_04_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_04_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_book7": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.35,
+    0.22,
+    0.14
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_book5": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.2,
+    0.24,
+    0.2
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_steel": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.32,
+    0.32,
+    0.33
+   ],
+   "rough": 0.35,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_dark_glass": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.01,
+    0.01,
+    0.012
+   ],
+   "rough": 0.08,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_chrome": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "rough": 0.12,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_canvas_rust": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.45,
+    0.17,
+    0.09
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "ceramic_vase_01.001": {
+   "color": "tex/ceramic_vase_01_diff.jpg",
+   "normal": "tex/ceramic_vase_01_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_01_metal-ceramic_vase_01_rough.jpg",
+   "metal_map": "tex/ceramic_vase_01_metal-ceramic_vase_01_rough.jpg",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_book8": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.1,
+    0.1,
+    0.12
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_boucle_bedroom2": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.6136,
+    0.6601,
+    0.6842
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.4,
+   "tile": 3.5714285373687744,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_blind": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.9424,
+    1.2278,
+    0.6716
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.8,
+   "tile": 2.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_duvet_bedroom2": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.2714,
+    0.7367,
+    0.3767
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lining_bedroom2": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.0484,
+    1.2769,
+    0.7043
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lumbar_bedroom2": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3682,
+    0.3531,
+    0.3421
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.2,
+   "tile": 4.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_pillow_bedroom2": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.0484,
+    1.3014,
+    0.7207
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.857142925262451,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_bthrow_bedroom2": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3068,
+    0.2763,
+    0.2415
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.3,
+   "tile": 3.3333332538604736,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_boucle_bedroom3": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.2945,
+    0.2994,
+    0.322
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.4,
+   "tile": 3.5714285373687744,
+   "proj": "object",
+   "alpha": false
+  },
+  "ceramic_vase_03": {
+   "color": "tex/ceramic_vase_03_diff.jpg",
+   "normal": "tex/ceramic_vase_03_nor_gl.jpg",
+   "rough_map": "tex/ceramic_vase_03_rough.jpg",
+   "metal_map": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "alpha": false
+  },
+  "f_duvet_bedroom3": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    1.7659,
+    1.105,
+    0.6061
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lining_bedroom3": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.3309,
+    1.4979,
+    0.8518
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.222222328186035,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_lumbar_bedroom3": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.3927,
+    0.3991,
+    0.3823
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.2,
+   "tile": 4.0,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_pillow_bedroom3": {
+   "color": "tex/rough_linen_Diffuse_1k_1024.jpg",
+   "normal": "tex/rough_linen_nor_gl_1k_1024.jpg",
+   "rough_map": "tex/rough_linen_Rough_1k_1024.jpg",
+   "metal_map": null,
+   "tint": [
+    2.2603,
+    1.4488,
+    0.819
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": 2.857142925262451,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_rug_black": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.0147,
+    0.0184,
+    0.0262
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.6,
+   "tile": 2.5,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_bthrow_bedroom3": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.4418,
+    0.4452,
+    0.4226
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.3,
+   "tile": 3.3333332538604736,
+   "proj": "object",
+   "alpha": false,
+   "double": true
+  },
+  "f_boucle_study": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.1595,
+    0.1044,
+    0.0604
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.4,
+   "tile": 3.5714285373687744,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_rug_charcoal2": {
+   "color": "tex/curly_teddy_natural_Diffuse_1k.jpg",
+   "normal": "tex/curly_teddy_natural_nor_gl_1k.jpg",
+   "rough_map": "tex/curly_teddy_natural_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.0491,
+    0.0614,
+    0.0845
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 1.6,
+   "tile": 2.5,
+   "proj": "object",
+   "alpha": false
+  },
+  "f_ceramic_white": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.9,
+    0.9,
+    0.88
+   ],
+   "rough": 0.12,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_towel": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.82,
+    0.8,
+    0.76
+   ],
+   "rough": 0.95,
+   "metal": 0.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv",
+   "double": true
+  },
+  "f_mirror_dim": {
+   "color": null,
+   "normal": null,
+   "rough_map": null,
+   "metal_map": null,
+   "tint": [
+    0.22,
+    0.23,
+    0.24
+   ],
+   "rough": 0.03,
+   "metal": 1.0,
+   "nscale": 1.0,
+   "tile": null,
+   "proj": "uv"
+  },
+  "f_travertine": {
+   "color": "tex/marble_01_Diffuse_1k_s10.jpg",
+   "normal": "tex/marble_01_nor_gl_1k.jpg",
+   "rough_map": "tex/marble_01_Rough_1k.jpg",
+   "metal_map": null,
+   "tint": [
+    0.42,
+    0.44,
+    0.48
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "nscale": 0.15,
+   "tile": 0.5555555820465088,
+   "proj": "object",
+   "alpha": false
+  }
+ },
+ "glowmats": {
+  "f_crystal": {
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "emissive": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "intensity": 0.4
+  },
+  "f_shade": {
+   "color": [
+    0.95,
+    0.7,
+    0.42
+   ],
+   "emissive": [
+    0.95,
+    0.7,
+    0.42
+   ],
+   "intensity": 0.6
+  },
+  "f_shade_soft": {
+   "color": [
+    0.45,
+    0.34,
+    0.22
+   ],
+   "emissive": [
+    1.0,
+    0.68,
+    0.38
+   ],
+   "intensity": 0.55
+  },
+  "f_glow": {
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "emissive": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "intensity": 0.85
+  },
+  "f_glow_halo": {
+   "color": [
+    1.0,
+    0.55,
+    0.24
+   ],
+   "emissive": [
+    1.0,
+    0.55,
+    0.24
+   ],
+   "intensity": 0.6
+  }
+ },
+ "storeys": {
+  "ground": {
+   "shell": "shell_ground.glb",
+   "rooms": [
+    "great",
+    "kitchen",
+    "gallery",
+    "entrance"
+   ]
+  },
+  "first": {
+   "shell": "shell_first.glb",
+   "rooms": [
+    "primary",
+    "bedroom2",
+    "bedroom3",
+    "study",
+    "spa"
+   ]
+  },
+  "roof": {
+   "shell": "shell_roof.glb",
+   "rooms": [
+    "rooftop"
+   ]
+  }
+ },
+ "encoding": "log8",
+ "note": "V = k*(2^(rgb*L)-1) linear radiance; alpha 1 = baked interior light; load PNGs with flipY=false, NoColorSpace",
+ "samples": 64,
+ "device": "OPTIX (NVIDIA GeForce RTX 3050 Ti Laptop GPU, NVIDIA GeForce RTX 3050 Ti Laptop GPU)"
+}
