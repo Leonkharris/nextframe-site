@@ -1,0 +1,113 @@
+{
+ "source": "OpenStreetMap via Overpass API",
+ "urls": {
+  "roads": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "buildings": "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+ },
+ "queries": {
+  "roads": "[out:json][timeout:180];way[\"highway\"](34.07619,-118.40604,34.12143,-118.35180);out tags geom;",
+  "buildings": "[out:json][timeout:180];way[\"building\"](34.08795,-118.39194,34.10967,-118.36590);out tags geom;"
+ },
+ "licence": "ODbL 1.0, (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+ "credit": "\u00a9 OpenStreetMap contributors",
+ "frame": "x metres east, z metres south of geo.SITE; int16 decimetres in streets.bin",
+ "radius": {
+  "roads": 2500.0,
+  "buildings": 1200.0
+ },
+ "counts": {
+  "roads": 2757,
+  "buildings": 5109,
+  "by_highway": {
+   "residential": 967,
+   "primary_link": 14,
+   "service": 1131,
+   "tertiary": 91,
+   "secondary": 397,
+   "primary": 139,
+   "secondary_link": 13,
+   "tertiary_link": 3,
+   "unclassified": 2
+  },
+  "raw_ways": {
+   "roads": 7289,
+   "buildings": 5111
+  },
+  "points": {
+   "roads": 17530,
+   "buildings": 63102
+  }
+ },
+ "classes": [
+  "freeway",
+  "primary",
+  "secondary",
+  "tertiary",
+  "residential",
+  "service"
+ ],
+ "bin": "streets.bin",
+ "layout": {
+  "roadXZ": {
+   "offset": 0,
+   "length": 35060,
+   "type": "int16"
+  },
+  "buildingXZ": {
+   "offset": 70120,
+   "length": 126204,
+   "type": "int16"
+  },
+  "roadCount": {
+   "offset": 322528,
+   "length": 2757,
+   "type": "uint16"
+  },
+  "buildingCount": {
+   "offset": 328042,
+   "length": 5109,
+   "type": "uint16"
+  },
+  "roadName": {
+   "offset": 338260,
+   "length": 2757,
+   "type": "uint16"
+  },
+  "roadMeta": {
+   "offset": 343774,
+   "length": 8271,
+   "type": "uint8"
+  },
+  "buildingHeight": {
+   "offset": 352045,
+   "length": 5109,
+   "type": "uint8"
+  }
+ },
+ "names": [
+  "",
+  "Holloway Drive",
+  "South San Vicente Boulevard",
+  "Coldwater Canyon Drive",
+  "Loma Vista Drive",
+  "Cherokee Lane",
+  "North Doheny Drive",
+  "North San Vicente Boulevard",
+  "Doheny Road",
+  "North La Cienega Boulevard",
+  "North Gardner Street",
+  "North Robertson Boulevard",
+  "Melrose Avenue",
+  "Laurel Canyon Boulevard",
+  "Santa Monica Boulevard",
+  "North Crescent Heights Boulevard",
+  "Hollywood Boulevard",
+  "Beverly Boulevard",
+  "Sunset Boulevard",
+  "Mulholland Drive",
+  "Palm Avenue",
+  "West Sunset Boulevard",
+  "Fountain Avenue",
+  "North Fairfax Avenue"
+ ]
+}

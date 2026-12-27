@@ -1,0 +1,135 @@
+{
+ "file": "city_lights.bin",
+ "count": 273683,
+ "layout": {
+  "x": [
+   "int16",
+   0
+  ],
+  "z": [
+   "int16",
+   547366
+  ],
+  "cls": [
+   "uint8",
+   1094732
+  ],
+  "flg": [
+   "uint8",
+   1368415
+  ]
+ },
+ "frame": "x metres east, z metres south of the site (src/geo.js)",
+ "classes": {
+  "0": "LA streetlight",
+  "1": "OSM residential",
+  "2": "OSM arterial",
+  "3": "freeway"
+ },
+ "flags": {
+  "1": "LED lamp (LA lamp field)",
+  "2": "on a boulevard / arterial"
+ },
+ "bbox_local_m": [
+  -20000.0,
+  -10000.0,
+  20000.0,
+  26000.0
+ ],
+ "bbox_lonlat": [
+  -118.59588,
+  33.8636,
+  -118.16196,
+  34.18927
+ ],
+ "counts": {
+  "la_streetlight": 150910,
+  "osm_residential": 52704,
+  "osm_arterial": 47352,
+  "osm_freeway": 22717
+ },
+ "la_on_boulevards": 66566,
+ "la_led": 140064,
+ "osm_ways": {
+  "major": 48201,
+  "minor": 11343
+ },
+ "osm_major_tiles": "4 x 4 over the bbox",
+ "osm_minor_boxes": {
+  "weho_bevhills": [
+   34.055,
+   -118.43,
+   34.105,
+   -118.355
+  ],
+  "culver": [
+   33.975,
+   -118.425,
+   34.035,
+   -118.365
+  ],
+  "santamonica": [
+   33.99,
+   -118.52,
+   34.055,
+   -118.44
+  ],
+  "inglewood": [
+   33.89,
+   -118.38,
+   34.01,
+   -118.3
+  ],
+  "southbay": [
+   33.86,
+   -118.42,
+   33.93,
+   -118.28
+  ],
+  "southeast": [
+   33.86,
+   -118.28,
+   34.01,
+   -118.16
+  ]
+ },
+ "osm_minor_boxes_missing": [
+  "santamonica"
+ ],
+ "osm_requests_this_run": [
+  [
+   "minor_santamonica",
+   "failed: HTTP 504 1.188460 s",
+   0
+  ],
+  [
+   "minor_inglewood",
+   "ok",
+   2336
+  ]
+ ],
+ "sources": [
+  {
+   "name": "City of Los Angeles, Bureau of Street Lighting: STLIGHT (streetlight locations)",
+   "url": "https://data.lacity.org/d/twzm-wihy",
+   "api": "https://data.lacity.org/resource/twzm-wihy.json",
+   "licence": "CC0 1.0 (public domain dedication)",
+   "count": 150910
+  },
+  {
+   "name": "OpenStreetMap highway ways, sampled at lamp spacing",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "count": 122773,
+   "spacing_m": {
+    "motorway": 45,
+    "trunk": 40,
+    "primary": 30,
+    "secondary": 33,
+    "tertiary": 38,
+    "residential": 40
+   }
+  }
+ ],
+ "baked": "2026-12-09"
+}

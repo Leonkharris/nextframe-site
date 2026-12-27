@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3D Listing Demo · The Agency PH</title>
+<meta name="description" content="Interactive 3D listing demo by NextFrame for The Agency PH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body data-view="hero">
+<canvas id="gl"></canvas>
+<div id="still"></div>
+<div id="panomarks"></div>
+<div id="pins"></div>
+
+<header>
+  <a class="brand" href="../" style="color:inherit;text-decoration:none"><b>THE AGENCY PH</b><span>3D LISTING DEMO</span></a>
+  <div class="head-right">
+    <button id="units" class="ghost"><i data-u="sqft" class="on">SQ FT</i> / <i data-u="sqm">M²</i></button>
+    <button class="pill solid" onclick="location.href='../'">CONTACT</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-view="residence">RESIDENCE</button>
+  <button data-view="rooftop">ROOFTOP</button>
+  <button data-view="arrival">ARRIVAL</button>
+</nav>
+<button id="compass" title="Back to the ridge">➤</button>
+
+<section id="hero">
+  <p class="eyebrow">CONCEPT RESIDENCE · 3D LISTING DEMO</p>
+  <h1>The Ridge House</h1>
+  <p class="lede">A concept home built entirely in 3D. Lift the roof, open each floor and walk through every room from your phone. This is a demo of how a listing can be shown, not a property for sale.</p>
+  <div class="row"><button class="pill solid" data-view="residence">EXPLORE THE HOUSE</button><span class="where">◎ CONCEPT PROPERTY · DEMO</span></div>
+  <div class="stats">
+    <div><b>3</b><span>levels<br>to explore</span></div>
+    <div><b>1.2 <sup>acres</sup></b><span>private pad,<br>city to canyon</span></div>
+    <div><b id="stat-area">13,190 <sup>sq ft</sup></b><span>built over<br>three levels</span></div>
+  </div>
+  <p class="credits">Credits: car model "Car Concept" by Eric Chadwick / Darmstadt Graphics Group, <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">source</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified (colours, scale, parts, logos removed).</p>
+  <p class="credits">Demo by NextFrame · concept property, not a real listing. Street data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+</section>
+
+<div id="floors">
+  <button data-level="roof">Roof</button>
+  <button data-level="first">First</button>
+  <button data-level="ground">Ground</button>
+</div>
+
+<div id="roombar">
+  <p class="eyebrow">▸ ROOM LIST</p>
+  <p class="eyebrow dim" id="rb-res"></p>
+  <div class="rb-main"><b id="rb-n">01</b><div><h3 id="rb-name"></h3><span id="rb-meta"></span></div></div>
+  <div class="rb-cta"><button class="pill solid" id="rb-walk">WALK INSIDE</button><button class="pill" id="rb-book" onclick="location.href='../'">BOOK A VIEWING</button></div>
+</div>
+
+<div id="walkphoto"><img alt=""></div>
+<div id="walkbar"><p class="eyebrow dim">▸ INSIDE · THE RIDGE HOUSE</p><h3 id="wb-name"></h3>
+  <div class="wb-row" id="wb-floors"></div><div class="wb-row" id="wb-rooms"></div>
+  <div class="wb-row"><button class="pill" id="wb-photo">SEE PHOTO</button><button class="pill solid" id="wb-back">BACK TO THE PLAN</button></div></div>
+<div id="walkhint"></div>
+<div id="hovercard"><img alt=""><h4></h4><span></span><em>CLICK TO OPEN</em></div>
+
+<aside id="roomcard">
+  <button class="close" aria-label="Close">×</button>
+  <img id="rc-photo" alt="">
+  <div class="rc-body">
+    <p class="eyebrow dim" id="rc-where"></p>
+    <h2 id="rc-name"></h2>
+    <dl>
+      <div><dt>SIZE</dt><dd id="rc-size"></dd></div><div><dt>FACES</dt><dd id="rc-faces"></dd></div>
+      <div><dt>FLOOR</dt><dd id="rc-floor"></dd></div><div><dt>RESIDENCE</dt><dd id="rc-res"></dd></div>
+    </dl>
+    <div class="row"><button class="pill solid" onclick="location.href='../'">BOOK A VIEWING</button><button class="pill" id="rc-walk">WALK INSIDE</button></div>
+    <div class="thumbs" id="rc-thumbs"></div>
+  </div>
+</aside>
+
+<div id="arrivalbar">
+  <p class="eyebrow dim">▸ CONCEPT RESIDENCE</p>
+  <h3>Arrival · The Ridge House</h3>
+  <div class="chips" id="arrival-chips"></div>
+</div>
+
+<div id="loading"><span>BUILDING THE RIDGE HOUSE</span><small id="loadbytes"></small></div>
+<div id="loadnote"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
