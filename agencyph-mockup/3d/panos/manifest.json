@@ -2,7 +2,52 @@
   "rooms": {
     "great": {
       "points": [
-        { "id": "p1", "pos": [3.2, 1.75, 2.6], "yaw0": -24.61, "src": "panos/great_p1_sharp.jpg", "src4k": "panos/great_p1_sharp_4k.jpg", "startYaw": 0, "links": [] }
+        {"id": "p1", "pos": [3.2, 1.75, 2.6], "yaw0": -26.1, "src": "panos/great_p1b.jpg", "startYaw": -53.1, "links": []}
+      ]
+    },
+    "primary": {
+      "points": [
+        {"id": "p1", "pos": [3.1, 5.35, 6.4], "yaw0": -103.54, "src": "panos/primary_p1.jpg", "startYaw": -133.1, "links": []}
+      ]
+    },
+    "kitchen": {
+      "points": [
+        {"id": "p1", "pos": [-5, 1.75, 2.4], "yaw0": -5.19, "src": "panos/kitchen_p1.jpg", "startYaw": 45.0, "links": []}
+      ]
+    },
+    "bedroom2": {
+      "points": [
+        {"id": "p1", "pos": [-5.4, 5.35, 5.6], "yaw0": 74.97, "src": "panos/bedroom2_p1.jpg", "startYaw": 84.7, "links": []}
+      ]
+    },
+    "study": {
+      "points": [
+        {"id": "p1", "pos": [-1.6, 5.35, 4.2], "yaw0": -6.86, "src": "panos/study_p1.jpg", "startYaw": -2.1, "links": []}
+      ]
+    },
+    "spa": {
+      "points": [
+        {"id": "p1", "pos": [6.3, 5.35, -4], "yaw0": -179.47, "src": "panos/spa_p1.jpg", "startYaw": -107.9, "links": []}
+      ]
+    },
+    "gallery": {
+      "points": [
+        {"id": "p1", "pos": [6.9, 1.75, -7.3], "yaw0": -93.25, "src": "panos/gallery_p1.jpg", "startYaw": -3.3, "links": []}
+      ]
+    },
+    "rooftop": {
+      "points": [
+        {"id": "p1", "pos": [0.3, 8.95, 4], "yaw0": 72.16, "src": "panos/rooftop_p1.jpg", "startYaw": 90.0, "links": []}
+      ]
+    },
+    "entrance": {
+      "points": [
+        {"id": "p1", "pos": [-1.1, 1.75, -3.2], "yaw0": -102.39, "src": "panos/entrance_p1.jpg", "startYaw": -161.6, "links": []}
+      ]
+    },
+    "court": {
+      "points": [
+        {"id": "p1", "pos": [3.2, 1.65, -15.2], "yaw0": 21.88, "src": "panos/court_p1.jpg", "startYaw": 23.5, "links": []}
       ]
     }
   },
@@ -10,7 +55,25 @@
     "hero": {
       "landscape": {
         "src": "panos/hero_ai_fixed.jpg",
-        "cam": { "pos": [38.6405, 19.3469, -27.6389], "target": [1, 4.5, 2], "fov": 40, "aspect": 1.77778, "clock": 12.625 }
+        "cam": {"pos": [38.6405, 19.3469, -27.6389], "target": [1, 4.5, 2], "fov": 40, "aspect": 1.77778, "clock": 12.625}
+      }
+    },
+    "residence": {
+      "landscape": {
+        "src": "panos/residence_land_ai.jpg",
+        "cam": {"pos": [3.5, 42, 8.64], "target": [3.5, 0, 1.5], "fov": 40, "aspect": 1.77778, "clock": 0}
+      }
+    },
+    "arrival": {
+      "landscape": {
+        "src": "panos/arrival_land_ai.jpg",
+        "cam": {"pos": [-2, 1.7, -22.5], "target": [0, 5, 0], "fov": 58, "aspect": 1.77778, "clock": 0}
+      }
+    },
+    "rooftop": {
+      "landscape": {
+        "src": "panos/rooftop_land_ai.jpg",
+        "cam": {"pos": [-25, 22, -21], "target": [0, 7.5, 0], "fov": 40, "aspect": 1.77778, "clock": 0}
       }
     }
   }
