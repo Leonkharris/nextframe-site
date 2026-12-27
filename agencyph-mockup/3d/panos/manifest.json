@@ -1,0 +1,17 @@
+{
+  "rooms": {
+    "great": {
+      "points": [
+        { "id": "p1", "pos": [3.2, 1.75, 2.6], "yaw0": -24.61, "src": "panos/great_p1_sharp.jpg", "src4k": "panos/great_p1_sharp_4k.jpg", "startYaw": 0, "links": [] }
+      ]
+    }
+  },
+  "stills": {
+    "hero": {
+      "landscape": {
+        "src": "panos/hero_ai_fixed.jpg",
+        "cam": { "pos": [38.6405, 19.3469, -27.6389], "target": [1, 4.5, 2], "fov": 40, "aspect": 1.77778, "clock": 12.625 }
+      }
+    }
+  }
+}
