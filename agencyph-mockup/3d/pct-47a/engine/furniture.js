@@ -17,17 +17,18 @@ const std = (color, rough = 0.8, metal = 0, extra = {}) => new THREE.MeshStandar
 const glow = (color, k) => new THREE.MeshStandardMaterial({ color: 0x111111, emissive: color, emissiveIntensity: k, roughness: 1 });
 export const MAT = {
   linen: std(0xe9e3d6, 0.95), sand: std(0xcdbfa6, 0.95), taupe: std(0x8b8070, 0.95), charcoal: std(0x2b2b30, 0.9),
-  oak: std(0xb48a60, 0.6), walnut: std(0x4a3327, 0.55), lacquer: std(0xe8e4dc, 0.4), stone: std(0xeee9e1, 0.25), darkstone: std(0x3a3836, 0.35),
-  travertine: std(0xa99d8c, 0.5), black: std(0x151518, 0.4, 0.6), steel: std(0xb9bcbf, 0.3, 0.9), brass: std(0xb8924f, 0.3, 1),
-  porcelain: std(0xf6f6f3, 0.15), rugLight: std(0xc4b69e, 1), rugDark: std(0x4e4943, 1), leaf: std(0x3e5d37, 0.85), leaf2: std(0x5d7b3f, 0.85),
-  terracotta: std(0x9a5a3e, 0.9), mirror: std(0xcfd6da, 0.02, 1), screen: std(0x08090b, 0.15, 0.3),
-  glass: std(0xcfe3e8, 0.05, 0, { transparent: true, opacity: 0.18, depthWrite: false }), water: std(0x7fc4cf, 0.1, 0, { emissive: 0x2a6f7a, emissiveIntensity: 0.35 }),
+  oak: std(0xb48a60, 0.52), walnut: std(0x4a3327, 0.48), lacquer: std(0xe8e4dc, 0.32), stone: std(0xeee9e1, 0.18), darkstone: std(0x3a3836, 0.28),
+  travertine: std(0xa99d8c, 0.42), black: std(0x151518, 0.35, 0.55), steel: std(0xb9bcbf, 0.22, 0.95), brass: std(0xc4a15a, 0.22, 1),
+  leather: std(0x6b4a38, 0.55), porcelain: std(0xf6f6f3, 0.12), rugLight: std(0xc4b69e, 1), rugDark: std(0x4e4943, 1), leaf: std(0x3e5d37, 0.85), leaf2: std(0x5d7b3f, 0.85),
+  terracotta: std(0x9a5a3e, 0.9), mirror: std(0xcfd6da, 0.02, 1), screen: std(0x08090b, 0.12, 0.35),
+  glass: std(0xcfe3e8, 0.04, 0, { transparent: true, opacity: 0.16, depthWrite: false }), water: std(0x7fc4cf, 0.08, 0, { emissive: 0x2a6f7a, emissiveIntensity: 0.35 }),
   glow: glow(0xffd6a0, 2.6), shade: glow(0xffc98c, 1.1), outdoor: std(0x6f6a63, 0.85),
   blob: new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false }),
 };
 const SURFACE = { linen: ['linen', 1.2, 0.25], sand: ['boucle', 1.4, 0.25], taupe: ['boucle', 1.4, 0.25], charcoal: ['linen', 1.0, 0.25], outdoor: ['linen', 1.0, 0.2],
   oak: ['oak', 0.5, 0.45, 0.5], walnut: ['walnut', 0.5, 0.5, 0.42], stone: ['marble', 0, 0.9, 0.16], darkstone: ['dark', 0, 0.8, 0.22], travertine: ['travertine', 0.4, 0.5, 0.42],
-  rugLight: ['rugA', 2.2, 0.12], rugDark: ['rugB', 2.2, 0.12], black: [null, 0, 0.7], brass: [null, 0, 1.0], steel: [null, 0, 1.0], glass: [null, 0, 0.9], water: [null, 0, 0.8],
+  rugLight: ['rugA', 2.2, 0.12], rugDark: ['rugB', 2.2, 0.12], black: [null, 0, 0.7], brass: [null, 0, 1.15], steel: [null, 0, 1.1], glass: [null, 0, 1.1], water: [null, 0, 0.8],
+  leather: ['leather', 0.8, 0.35, 0.48],
   terracotta: ['plaster', 0.6, 0.2], lacquer: [null, 0, 0.5], porcelain: [null, 0, 0.8], mirror: [null, 0, 1.4], screen: [null, 0, 1.0] };
 let dressed = false;
 export function dressMaterials(renderer) {
@@ -38,7 +39,7 @@ export function dressMaterials(renderer) {
     m.envMap = env; m.envMapIntensity = refl; if (rough !== undefined) m.roughness = rough; m.needsUpdate = true;
   }
 }
-const SOFT = new Set(['linen', 'sand', 'taupe', 'charcoal', 'outdoor']);
+const SOFT = new Set(['linen', 'sand', 'taupe', 'charcoal', 'outdoor', 'leather']);
 const NO_SHADOW = new Set(['glass', 'glow', 'shade', 'water', 'rugLight', 'rugDark', 'mirror']);
 const ONE = new THREE.Vector3(1, 1, 1);
 
@@ -135,11 +136,13 @@ const B = {
     const n = Math.max(2, Math.round((w - 0.4) / 0.9)), cw = (w - 0.4) / n;
     for (let i = 0; i < n; i++) b.box('linen', cw - 0.03, 0.14, d - 0.3, -w / 2 + 0.2 + cw * (i + 0.5), 0.38, 0.12);
     b.box('linen', w, 0.42, 0.24, 0, 0.38, -d / 2 + 0.12); b.box('linen', 0.2, 0.26, d, -w / 2 + 0.1, 0.38, 0); b.box('linen', 0.2, 0.26, d, w / 2 - 0.1, 0.38, 0);
-    b.box('taupe', 0.42, 0.36, 0.12, -w / 2 + 0.55, 0.5, -d / 2 + 0.33, 0.15); b.box('taupe', 0.42, 0.36, 0.12, w / 2 - 0.55, 0.5, -d / 2 + 0.33, -0.15);
+    b.box('taupe', 0.42, 0.36, 0.12, -w / 2 + 0.55, 0.5, -d / 2 + 0.33, 0.15); b.box('leather', 0.42, 0.36, 0.12, w / 2 - 0.55, 0.5, -d / 2 + 0.33, -0.15);
+    b.box('brass', w - 0.08, 0.015, 0.015, 0, 0.08, d / 2 - 0.02);
   },
   armchair(b, { w, d }) {
-    b.box('black', w - 0.22, 0.1, d - 0.22, 0, 0, 0); b.box('sand', w, 0.32, d, 0, 0.1, 0); b.box('sand', w, 0.42, 0.2, 0, 0.42, -d / 2 + 0.1);
-    b.box('sand', 0.16, 0.22, d, -w / 2 + 0.08, 0.42, 0); b.box('sand', 0.16, 0.22, d, w / 2 - 0.08, 0.42, 0);
+    b.box('black', w - 0.22, 0.1, d - 0.22, 0, 0, 0); b.box('leather', w, 0.32, d, 0, 0.1, 0); b.box('leather', w, 0.42, 0.2, 0, 0.42, -d / 2 + 0.1);
+    b.box('leather', 0.16, 0.22, d, -w / 2 + 0.08, 0.42, 0); b.box('leather', 0.16, 0.22, d, w / 2 - 0.08, 0.42, 0);
+    b.box('brass', 0.03, 0.12, 0.03, -w / 2 + 0.08, 0, d / 2 - 0.08); b.box('brass', 0.03, 0.12, 0.03, w / 2 - 0.08, 0, d / 2 - 0.08);
   },
   coffeeTable(b, { w, d }) { b.box('walnut', w - 0.3, 0.3, d - 0.3, 0, 0, 0); b.box('stone', w, 0.06, d, 0, 0.3, 0); b.box('charcoal', 0.3, 0.05, 0.22, w * 0.2, 0.36, 0); b.cyl('brass', 0.06, 0.16, -w * 0.25, 0.36, 0.05); },
   rug(b, { w, d, opts = {} }) { b.box(opts.tone === 'dark' ? 'rugDark' : 'rugLight', w, 0.012, d, 0, 0.002, 0); },

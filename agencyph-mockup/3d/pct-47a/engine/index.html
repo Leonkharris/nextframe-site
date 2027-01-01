@@ -3,8 +3,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0c10">
 <title>Listing 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -14,17 +19,55 @@
 <body data-view="plan">
 <canvas id="gl"></canvas>
 <div id="pins"></div>
+<div id="vignette"></div>
+
+<div id="loading">
+  <div class="load-mark">THE AGENCY PH</div>
+  <div class="load-title" id="load-name">Preparing residence</div>
+  <div class="load-bar"><i id="load-fill"></i></div>
+  <div class="load-sub" id="load-sub">Lighting the rooms</div>
+</div>
+
 <header id="top">
-  <div id="listing"><b id="l-name">Loading…</b><span id="l-facts"></span></div>
-  <nav id="views"><button data-v="plan">PLAN</button><button data-v="orbit">3D</button><button data-v="walk" class="walk">WALK INSIDE</button></nav>
+  <div id="listing">
+    <span class="brand">The Agency PH</span>
+    <b id="l-name">Loading…</b>
+    <span id="l-facts"></span>
+  </div>
+  <nav id="views">
+    <button data-v="plan" type="button">Floorplan</button>
+    <button data-v="orbit" type="button">Dollhouse</button>
+    <button data-v="walk" class="walk" type="button">Walk</button>
+  </nav>
 </header>
+
 <aside id="side">
   <div id="storeys"></div>
   <ol id="roomlist"></ol>
   <p id="l-notes"></p>
 </aside>
-<div id="walkbar"><span>W A S D / arrows to move · drag to look · click the floor to walk there</span><button id="exit">EXIT WALK</button></div>
-<div id="loading">Building…</div>
-<script type="module" src="main.js"></script>
+
+<div id="rooms" hidden></div>
+
+<div id="minimap-wrap" hidden>
+  <button id="minimap-toggle" type="button" aria-label="Floorplan">Plan</button>
+  <canvas id="minimap" width="220" height="220"></canvas>
+</div>
+
+<div id="walk-ui" hidden>
+  <div id="stick" aria-label="Move">
+    <div id="knob"></div>
+  </div>
+  <div id="walk-actions">
+    <button id="reset" type="button">Reset view</button>
+    <button id="exit" type="button">Exit</button>
+  </div>
+</div>
+
+<div id="hint" hidden>
+  <p class="hint-desk">Drag to look · click the floor to walk · WASD to move · scroll to glide</p>
+  <p class="hint-touch">Drag to look · tap the floor to walk · use the stick to move</p>
+</div>
 </body>
+<script type="module" src="main.js"></script>
 </html>

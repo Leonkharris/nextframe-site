@@ -4,7 +4,7 @@
 // In: storey record from shell.js (+ fixtures coll), pieces. Out: Collider, floodFill(), createWalk(env) -> hooks.
 import * as G from './geom.js';
 
-export const R = 0.25, EYE = 1.6, SPEED = 1.4, PITCH = 1.2;
+export const R = 0.25, EYE = 1.6, SPEED = 1.55, SPRINT = 2.45, PITCH = 1.15;
 
 // segments of every obstacle polygon in 1 m buckets
 export class Collider {
@@ -86,9 +86,58 @@ export function nearestClear(col, p) {
   for (let r = 0.05; r <= 2; r += 0.05) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, q = [p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r]; if (col.clear(q)) return q; }
   return p;
 }
+const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const approach = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
+
+// A* on a 0.3 m grid so tap-to-walk can slip around furniture instead of grinding into it
+function findPath(col, start, goal) {
+  const res = 0.3, pad = 1.2;
+  const g = nearestClear(col, goal), s = start;
+  const x0 = Math.min(s[0], g[0]) - pad, z0 = Math.min(s[1], g[1]) - pad;
+  const x1 = Math.max(s[0], g[0]) + pad, z1 = Math.max(s[1], g[1]) + pad;
+  const nx = Math.max(2, Math.ceil((x1 - x0) / res) + 1), nz = Math.max(2, Math.ceil((z1 - z0) / res) + 1);
+  if (nx * nz > 8000) return [g];
+  const idx = (i, j) => j * nx + i, cell = (i, j) => [x0 + i * res, z0 + j * res];
+  const walkable = (i, j) => i >= 0 && j >= 0 && i < nx && j < nz && col.clear(cell(i, j));
+  const nearestCell = (p) => {
+    let bi = 0, bj = 0, bd = 1e9;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (walkable(i, j)) { const d = G.dist(cell(i, j), p); if (d < bd) { bd = d; bi = i; bj = j; } }
+    return [bi, bj];
+  };
+  const [si, sj] = nearestCell(s), [gi, gj] = nearestCell(g);
+  const keyS = idx(si, sj), keyG = idx(gi, gj);
+  const open = [keyS], came = new Int32Array(nx * nz).fill(-1), gScore = new Float32Array(nx * nz).fill(1e9), seen = new Uint8Array(nx * nz);
+  gScore[keyS] = 0;
+  const neigh = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  while (open.length) {
+    let best = 0, bestF = 1e9;
+    for (let k = 0; k < open.length; k++) { const id = open[k], i = id % nx, j = (id / nx) | 0, f = gScore[id] + G.dist(cell(i, j), g); if (f < bestF) { bestF = f; best = k; } }
+    const cur = open.splice(best, 1)[0]; if (seen[cur]) continue; seen[cur] = 1;
+    if (cur === keyG) break;
+    const ci = cur % nx, cj = (cur / nx) | 0;
+    for (const [di, dj] of neigh) {
+      const ni = ci + di, nj = cj + dj; if (!walkable(ni, nj)) continue;
+      if (di && dj && (!walkable(ci + di, cj) || !walkable(ci, cj + dj))) continue;
+      const nid = idx(ni, nj), step = (di && dj ? 1.414 : 1) * res, tent = gScore[cur] + step;
+      if (tent < gScore[nid]) { gScore[nid] = tent; came[nid] = cur; open.push(nid); }
+    }
+  }
+  if (came[keyG] < 0 && keyG !== keyS) return [g];
+  const pts = []; let c = keyG;
+  while (c >= 0) { pts.push(cell(c % nx, (c / nx) | 0)); if (c === keyS) break; c = came[c]; }
+  pts.reverse();
+  if (!pts.length) return [g];
+  pts[pts.length - 1] = g;
+  return pts;
+}
+
 // env: { camera(pos, yaw, pitch), collider(sid), storeyLevel(sid), room(id), onExit }
 export function createWalk(env) {
-  const st = { active: false, sid: null, p: [0, 0], yaw: 0, pitch: 0, keys: new Set(), col: null, goal: null };
+  const st = {
+    active: false, sid: null, p: [0, 0], yaw: 0, pitch: 0, keys: new Set(), col: null,
+    goal: null, path: null, analog: [0, 0], vel: [0, 0], lookVel: [0, 0],
+    home: null, stuck: 0, lastP: [0, 0],
+  };
   const pose = () => env.camera([st.p[0], env.storeyLevel(st.sid) + EYE + (env.floorAt ? env.floorAt(st.sid, st.p) : 0), st.p[1]], st.yaw, st.pitch);   // eye rises on stair steps
   function enter(roomId, at = null) {
     const R0 = env.room(roomId); if (!R0) return false;
@@ -97,34 +146,91 @@ export function createWalk(env) {
     st.p = cam ? [cam.pos[0], cam.pos[2]] : R0.centre.slice();
     st.yaw = cam ? Math.atan2(cam.target[0] - cam.pos[0], cam.target[2] - cam.pos[2]) : 0; st.pitch = 0;
     if (!(at && at.exact) && !st.col.clear(st.p)) st.p = nearestClear(st.col, st.p);   // exact: keep the pose (matched shots against Blender renders)
-    st.active = true; st.goal = null; pose(); return true;
+    st.active = true; st.goal = null; st.path = null; st.vel = [0, 0]; st.lookVel = [0, 0]; st.stuck = 0;
+    st.home = { roomId, at: at ? { pos: at.pos ? at.pos.slice() : null, target: at.target ? at.target.slice() : null, exact: at.exact } : null, p: st.p.slice(), yaw: st.yaw, pitch: 0 };
+    pose(); return true;
+  }
+  function tryStep(dx, dz) {
+    const q = st.col.resolve([st.p[0] + dx, st.p[1] + dz]);
+    if (!st.col.inside(q)) { st.p = q; return true; }
+    return false;
   }
   function move(dx, dz) {
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.05));
-    for (let i = 0; i < n; i++) { const q = st.col.resolve([st.p[0] + dx / n, st.p[1] + dz / n]); if (!st.col.inside(q)) st.p = q; }
+    for (let i = 0; i < n; i++) {
+      const sx = dx / n, sz = dz / n;
+      if (tryStep(sx, sz)) continue;
+      if (tryStep(sx, 0) || tryStep(0, sz)) continue;   // slide along walls instead of sticking
+    }
   }
-  function update(dt) {
-    if (!st.active) return;
+  function wishDir() {
     const f = [Math.sin(st.yaw), Math.cos(st.yaw)], r = [-f[1], f[0]];
     let v = [0, 0];
     if (st.keys.has('KeyW') || st.keys.has('ArrowUp')) v = G.add(v, f);
     if (st.keys.has('KeyS') || st.keys.has('ArrowDown')) v = G.sub(v, f);
-    if (st.keys.has('KeyA')) v = G.sub(v, r);
+    if (st.keys.has('KeyA') || st.keys.has('KeyQ')) v = G.sub(v, r);
     if (st.keys.has('KeyD')) v = G.add(v, r);
-    if (st.keys.has('ArrowLeft')) st.yaw += dt * 1.6;
-    if (st.keys.has('ArrowRight')) st.yaw -= dt * 1.6;
-    if (st.goal && !G.len(v)) { const d = G.sub(st.goal, st.p), L = G.len(d); if (L < 0.08) st.goal = null; else { v = G.mul(d, 1 / L); st.yaw += Math.atan2(Math.sin(Math.atan2(d[0], d[1]) - st.yaw), Math.cos(Math.atan2(d[0], d[1]) - st.yaw)) * Math.min(1, dt * 4); } }
-    if (G.len(v)) { v = G.mul(G.norm(v), SPEED * dt); move(v[0], v[1]); }
+    if (st.analog[0] || st.analog[1]) { v = G.add(v, G.add(G.mul(r, st.analog[0]), G.mul(f, st.analog[1]))); }
+    const L = G.len(v); return L > 1e-4 ? G.mul(v, 1 / Math.max(1, L)) : [0, 0];
+  }
+  function followPath(dt) {
+    if (!st.path || !st.path.length) { st.goal = null; st.path = null; return [0, 0]; }
+    while (st.path.length && G.dist(st.path[0], st.p) < 0.12) st.path.shift();
+    if (!st.path.length) { st.goal = null; return [0, 0]; }
+    const d = G.sub(st.path[0], st.p), L = G.len(d) || 1, dir = G.mul(d, 1 / L);
+    const want = Math.atan2(dir[0], dir[1]);
+    st.yaw += wrapPi(want - st.yaw) * Math.min(1, dt * 5.5);
+    return dir;
+  }
+  function update(dt) {
+    if (!st.active) return;
+    if (st.keys.has('ArrowLeft')) st.yaw += dt * 1.7;
+    if (st.keys.has('ArrowRight')) st.yaw -= dt * 1.7;
+    if (st.lookVel[0] || st.lookVel[1]) {
+      st.yaw += st.lookVel[0] * dt; st.pitch = Math.max(-PITCH, Math.min(PITCH, st.pitch + st.lookVel[1] * dt));
+      const damp = Math.exp(-7.5 * dt); st.lookVel[0] *= damp; st.lookVel[1] *= damp;
+      if (Math.hypot(st.lookVel[0], st.lookVel[1]) < 0.01) st.lookVel = [0, 0];
+    }
+    let wish = wishDir();
+    if (G.len(wish) > 0.05) { st.goal = null; st.path = null; }
+    else if (st.goal) wish = followPath(dt);
+    const sprint = st.keys.has('ShiftLeft') || st.keys.has('ShiftRight');
+    const maxSp = sprint ? SPRINT : SPEED;
+    const target = G.mul(wish, maxSp);
+    st.vel[0] = approach(st.vel[0], target[0], G.len(wish) > 0.05 ? 9 : 12, dt);
+    st.vel[1] = approach(st.vel[1], target[1], G.len(wish) > 0.05 ? 9 : 12, dt);
+    if (G.len(st.vel) > 0.02) move(st.vel[0] * dt, st.vel[1] * dt);
+    if (st.goal) {
+      if (G.dist(st.p, st.lastP) < 0.004) st.stuck += dt; else st.stuck = 0;
+      st.lastP = st.p.slice();
+      if (st.stuck > 0.7) { st.goal = null; st.path = null; st.stuck = 0; st.vel = [0, 0]; }
+    }
     pose();
   }
   const hooks = {
     enter, update, get active() { return st.active },
-    exit() { st.active = false; st.keys.clear(); if (env.onExit) env.onExit(); },
+    exit() { st.active = false; st.keys.clear(); st.analog = [0, 0]; st.vel = [0, 0]; st.lookVel = [0, 0]; st.goal = null; st.path = null; if (env.onExit) env.onExit(); },
     state: () => ({ active: st.active, storey: st.sid, x: G.r3(st.p[0]), z: G.r3(st.p[1]), yaw: G.r3(st.yaw), pitch: G.r3(st.pitch) }),
     key(code, s = 0.5) { st.keys.add(code); for (let t = 0; t < s; t += 1 / 30) update(1 / 30); st.keys.delete(code); return hooks.state(); },
     down: (code) => st.keys.add(code), up: (code) => st.keys.delete(code),
-    goTo(x, z) { st.goal = [x, z]; },
+    goTo(x, z) {
+      if (!st.col) return;
+      const dest = nearestClear(st.col, [x, z]);
+      st.goal = dest; st.path = findPath(st.col, st.p, dest); st.stuck = 0; st.lastP = st.p.slice();
+    },
     look(dYaw, dPitch = 0) { st.yaw += dYaw; st.pitch = Math.max(-PITCH, Math.min(PITCH, st.pitch + dPitch)); pose(); },
+    lookInertia(yawVel, pitchVel) { st.lookVel = [yawVel, pitchVel]; },
+    setAnalog(x, z) { st.analog = [Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, z))]; if (x || z) { st.goal = null; st.path = null; } },
+    dolly(metres) {
+      if (!st.active) return;
+      const f = [Math.sin(st.yaw), Math.cos(st.yaw)];
+      move(f[0] * metres, f[1] * metres); pose();
+    },
+    reset() {
+      if (!st.home) return false;
+      const h = st.home; st.p = h.p.slice(); st.yaw = h.yaw; st.pitch = h.pitch; st.goal = null; st.path = null; st.vel = [0, 0]; st.lookVel = [0, 0];
+      if (!st.col.clear(st.p)) st.p = nearestClear(st.col, st.p); pose(); return true;
+    },
     sim(s = 1) { for (let t = 0; t < s; t += 1 / 30) update(1 / 30); return hooks.state(); },
   };
   return hooks;
