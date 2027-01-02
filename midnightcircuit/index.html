@@ -974,7 +974,7 @@ footer b{color:var(--muted)}
       var p = t.dataset.prev, w = t.dataset.wide, vid = t.dataset.video, full = t.dataset.full;
       if (vid && !window.motionPaused) {                                   // a video choice: play it in the preview
         hv1.style.display = 'none'; hv2.style.display = 'none';
-        hvv.style.display = 'block'; hvv.src = vid+"?v=mc3"; hvv.play().catch(function () {});
+        hvv.style.display = 'block'; hvv.src = vid+"?v=mc5"; hvv.play().catch(function () {});
         hvc.textContent = t.dataset.id + ' \u00b7 ' + t.dataset.head;
         shown = true; pv.classList.add('on'); place(ev); return;
       }
@@ -1081,7 +1081,7 @@ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 try{paused=JSON.parse(sessionStorage.getItem('mcMotionPause'))??paused}catch{}
 function play(v){
 if(paused||document.hidden||document.querySelector('dialog[open]')||!visible.has(v)||v.closest('.cs:not(.revealed) .ccx')){v.pause();return}
-if(!v.hasAttribute('src')){v.muted=true;v.src=v.dataset.src+"?v=mc3";v.onplaying=()=>v.classList.add('playing');v.onerror=()=>v.classList.remove('playing')}
+if(!v.hasAttribute('src')){v.muted=true;v.src=v.dataset.src+"?v=mc5";v.onplaying=()=>v.classList.add('playing');v.onerror=()=>v.classList.remove('playing')}
 v.play().catch(()=>{})
 }
 function sync(){
